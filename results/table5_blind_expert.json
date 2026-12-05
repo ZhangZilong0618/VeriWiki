@@ -1,0 +1,448 @@
+{
+  "irr": {
+    "Scientific Accuracy": {
+      "kappa": 0.789,
+      "exact": 0.8125,
+      "within1": 0.9938
+    },
+    "Pedagogical Utility": {
+      "kappa": 0.728,
+      "exact": 0.7125,
+      "within1": 1.0
+    },
+    "Structure & Traceability": {
+      "kappa": 0.823,
+      "exact": 0.7188,
+      "within1": 0.9875
+    },
+    "Overall Quality": {
+      "kappa": 0.689,
+      "exact": 0.675,
+      "within1": 1.0
+    }
+  },
+  "descriptive": {
+    "VeriWiki: SFT (Qwen3-8B)": {
+      "n": 40,
+      "mean": [
+        4.6,
+        3.913,
+        4.362,
+        3.812
+      ],
+      "sd": [
+        0.727,
+        0.659,
+        0.906,
+        0.657
+      ],
+      "median": [
+        5.0,
+        4.0,
+        5.0,
+        4.0
+      ],
+      "content_len_median": 71,
+      "content_len_mean": 110.0
+    },
+    "VeriWiki: Fixed-Weight GRPO (160)": {
+      "n": 40,
+      "mean": [
+        4.55,
+        3.7,
+        4.362,
+        3.712
+      ],
+      "sd": [
+        0.815,
+        0.668,
+        0.899,
+        0.688
+      ],
+      "median": [
+        5.0,
+        4.0,
+        5.0,
+        4.0
+      ],
+      "content_len_median": 64,
+      "content_len_mean": 81.5
+    },
+    "VeriWiki: Qwen3-8B-OntoRL (final)": {
+      "n": 40,
+      "mean": [
+        4.638,
+        3.837,
+        4.037,
+        3.725
+      ],
+      "sd": [
+        0.61,
+        0.788,
+        0.996,
+        0.716
+      ],
+      "median": [
+        5.0,
+        4.0,
+        4.25,
+        4.0
+      ],
+      "content_len_median": 67,
+      "content_len_mean": 96.5
+    },
+    "VeriWiki: DeepSeek (1-shot)": {
+      "n": 40,
+      "mean": [
+        4.725,
+        4.15,
+        4.475,
+        4.1
+      ],
+      "sd": [
+        0.438,
+        0.509,
+        0.8,
+        0.521
+      ],
+      "median": [
+        5.0,
+        4.0,
+        5.0,
+        4.0
+      ],
+      "content_len_median": 77,
+      "content_len_mean": 141.2
+    }
+  },
+  "pairwise": [
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Fixed-Weight GRPO (160)",
+      "dim": "Scientific Accuracy",
+      "diff": 0.05,
+      "ci": [
+        -0.275,
+        0.388
+      ],
+      "p": 0.7326
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Fixed-Weight GRPO (160)",
+      "dim": "Pedagogical Utility",
+      "diff": 0.212,
+      "ci": [
+        -0.075,
+        0.5
+      ],
+      "p": 0.1665
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Fixed-Weight GRPO (160)",
+      "dim": "Structure & Traceability",
+      "diff": 0.0,
+      "ci": [
+        -0.388,
+        0.388
+      ],
+      "p": 0.9792
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Fixed-Weight GRPO (160)",
+      "dim": "Overall Quality",
+      "diff": 0.1,
+      "ci": [
+        -0.188,
+        0.4
+      ],
+      "p": 0.7725
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Scientific Accuracy",
+      "diff": -0.038,
+      "ci": [
+        -0.337,
+        0.262
+      ],
+      "p": 0.8483
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Pedagogical Utility",
+      "diff": 0.075,
+      "ci": [
+        -0.238,
+        0.388
+      ],
+      "p": 0.7361
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Structure & Traceability",
+      "diff": 0.325,
+      "ci": [
+        -0.087,
+        0.75
+      ],
+      "p": 0.0619
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Overall Quality",
+      "diff": 0.087,
+      "ci": [
+        -0.212,
+        0.387
+      ],
+      "p": 0.5066
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Scientific Accuracy",
+      "diff": -0.125,
+      "ci": [
+        -0.388,
+        0.125
+      ],
+      "p": 0.9861
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Pedagogical Utility",
+      "diff": -0.238,
+      "ci": [
+        -0.488,
+        0.013
+      ],
+      "p": 0.1187
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Structure & Traceability",
+      "diff": -0.112,
+      "ci": [
+        -0.475,
+        0.263
+      ],
+      "p": 0.6932
+    },
+    {
+      "a": "VeriWiki: SFT (Qwen3-8B)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Overall Quality",
+      "diff": -0.287,
+      "ci": [
+        -0.538,
+        -0.037
+      ],
+      "p": 0.0426
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Scientific Accuracy",
+      "diff": -0.088,
+      "ci": [
+        -0.412,
+        0.213
+      ],
+      "p": 0.9593
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Pedagogical Utility",
+      "diff": -0.137,
+      "ci": [
+        -0.45,
+        0.188
+      ],
+      "p": 0.3522
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Structure & Traceability",
+      "diff": 0.325,
+      "ci": [
+        -0.075,
+        0.737
+      ],
+      "p": 0.0708
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "dim": "Overall Quality",
+      "diff": -0.013,
+      "ci": [
+        -0.312,
+        0.288
+      ],
+      "p": 0.7903
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Scientific Accuracy",
+      "diff": -0.175,
+      "ci": [
+        -0.463,
+        0.1
+      ],
+      "p": 0.7896
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Pedagogical Utility",
+      "diff": -0.45,
+      "ci": [
+        -0.712,
+        -0.2
+      ],
+      "p": 0.0036
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Structure & Traceability",
+      "diff": -0.112,
+      "ci": [
+        -0.487,
+        0.262
+      ],
+      "p": 0.6474
+    },
+    {
+      "a": "VeriWiki: Fixed-Weight GRPO (160)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Overall Quality",
+      "diff": -0.387,
+      "ci": [
+        -0.65,
+        -0.125
+      ],
+      "p": 0.0188
+    },
+    {
+      "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Scientific Accuracy",
+      "diff": -0.087,
+      "ci": [
+        -0.325,
+        0.138
+      ],
+      "p": 0.7985
+    },
+    {
+      "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Pedagogical Utility",
+      "diff": -0.313,
+      "ci": [
+        -0.6,
+        -0.037
+      ],
+      "p": 0.0867
+    },
+    {
+      "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Structure & Traceability",
+      "diff": -0.438,
+      "ci": [
+        -0.825,
+        -0.05
+      ],
+      "p": 0.0179
+    },
+    {
+      "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
+      "b": "VeriWiki: DeepSeek (1-shot)",
+      "dim": "Overall Quality",
+      "diff": -0.375,
+      "ci": [
+        -0.638,
+        -0.112
+      ],
+      "p": 0.0127
+    }
+  ],
+  "length_correlation": {
+    "Scientific Accuracy": {
+      "rho": -0.176,
+      "p": 0.0261
+    },
+    "Pedagogical Utility": {
+      "rho": 0.29,
+      "p": 0.0002
+    },
+    "Structure & Traceability": {
+      "rho": -0.161,
+      "p": 0.0415
+    },
+    "Overall Quality": {
+      "rho": 0.179,
+      "p": 0.0237
+    }
+  },
+  "type_distribution": {
+    "VeriWiki: SFT (Qwen3-8B)": {
+      "Concept": 2,
+      "Fact": 19,
+      "Formula": 4,
+      "MaterialConcept": 1,
+      "Misconception": 1,
+      "Principle": 9,
+      "Procedure": 1,
+      "ProcessConcept": 2,
+      "Quantity": 1
+    },
+    "VeriWiki: Fixed-Weight GRPO (160)": {
+      "Concept": 1,
+      "Fact": 35,
+      "Formula": 2,
+      "MaterialConcept": 1,
+      "Misconception": 0,
+      "Principle": 1,
+      "Procedure": 0,
+      "ProcessConcept": 0,
+      "Quantity": 0
+    },
+    "VeriWiki: Qwen3-8B-OntoRL (final)": {
+      "Concept": 1,
+      "Fact": 12,
+      "Formula": 3,
+      "MaterialConcept": 1,
+      "Misconception": 1,
+      "Principle": 16,
+      "Procedure": 1,
+      "ProcessConcept": 2,
+      "Quantity": 3
+    },
+    "VeriWiki: DeepSeek (1-shot)": {
+      "Concept": 3,
+      "Fact": 15,
+      "Formula": 5,
+      "MaterialConcept": 1,
+      "Misconception": 1,
+      "Principle": 10,
+      "Procedure": 1,
+      "ProcessConcept": 2,
+      "Quantity": 2
+    }
+  }
+}

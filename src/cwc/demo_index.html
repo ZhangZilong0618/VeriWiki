@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程知识库演示</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/standalone/umd/vis-network.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2330;--muted:#6b7385;--line:#e3e6ec;--accent:#2f6fde;--accent-soft:#e8f0fd;--warn:#c2410c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171d;--panel:#1c2028;--ink:#e6e9ef;--muted:#9aa3b5;--line:#2c323d;--accent:#6ea0ff;--accent-soft:#1e2a40;--warn:#fb923c}}
+:root[data-theme="dark"]{--bg:#14171d;--panel:#1c2028;--ink:#e6e9ef;--muted:#9aa3b5;--line:#2c323d;--accent:#6ea0ff;--accent-soft:#1e2a40;--warn:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header .sub{color:var(--muted);font-size:13px}
+select,input,button{font:inherit;color:inherit}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+main{max-width:1400px;margin:0 auto;padding:16px 20px}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ask button{padding:10px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.ask button:disabled{opacity:.5}
+.opts{margin:8px 0 4px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h2{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:600}
+.answer{white-space:pre-wrap}
+.ref{display:inline-block;min-width:20px;padding:0 5px;margin:0 1px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:12px;cursor:pointer;text-align:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}}
+.cmp .raw{border-left:3px solid var(--line);padding-left:12px}
+#graph{height:420px;border:1px solid var(--line);border-radius:10px}
+.cards{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.crow{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;cursor:pointer}
+.crow:hover,.crow.on{background:var(--accent-soft)}
+.badge{font-size:12px;padding:1px 7px;border-radius:6px;color:#fff;white-space:nowrap}
+.detail .lab{font-size:17px;font-weight:600;margin:4px 0 8px}
+.field{margin:6px 0}
+.field b{color:var(--muted);font-weight:600;margin-right:6px}
+.src{margin:6px 0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:14px}
+.lk{display:inline-block;margin:2px 10px 2px 0;cursor:pointer;font-size:14px}
+.lk:hover{color:var(--accent)}
+.src button{border:0;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;cursor:pointer;margin-right:6px}
+table{border-collapse:collapse;font-size:14px}
+td{border-bottom:1px solid var(--line);padding:3px 8px}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 16px;z-index:9}
+#modal .box{background:var(--panel);border-radius:12px;padding:12px;max-width:820px;width:100%}
+#modal img{width:100%;border-radius:6px}
+#modal .q{margin:8px 4px;font-size:14px}
+mark{background:#fde68a;color:#1d2330;padding:0 2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>课程知识库演示</h1>
+  <select id="book"></select>
+  <span class="sub" id="wikiinfo"></span>
+</header>
+<main>
+  <div class="ask"><input id="q" placeholder="输入一个课程问题，例如：什么是应力场强度因子？它和断裂韧度有什么区别？"><button id="go">提问</button></div>
+  <div class="opts"><label><input type="checkbox" id="cmp"> 同时显示"直接翻原书"的回答（对比）</label><span>答题模型：Qwen3-8B（本地）</span></div>
+  <div class="chips" id="ex"></div>
+  <div class="grid">
+    <div>
+      <div class="panel" id="ansPanel"><div class="empty">提一个问题试试</div></div>
+      <div class="panel" style="margin-top:16px"><h2>用到的知识卡片（点击查看）</h2><div class="cards" id="cards"><div class="muted">—</div></div></div>
+    </div>
+    <div>
+      <div class="panel"><h2>知识连线图（实心 = 用到的卡片，空心 = 与之相连的卡片；鼠标停在线上显示关系）</h2><div id="graph"></div></div>
+      <div class="panel detail" style="margin-top:16px" id="detail"><div class="muted">点击卡片或图中的点，查看卡片内容和原书出处</div></div>
+    </div>
+  </div>
+</main>
+<div id="modal"><div class="box"><div class="q" id="mq"></div><img id="mimg" alt="原书页面"></div></div>
+<script>
+const TYPE = {Concept:["概念","#2f6fde"],Quantity:["物理量","#0e7490"],MaterialConcept:["材料","#4d7c0f"],ProcessConcept:["过程","#7c3aed"],
+  Principle:["原理","#b45309"],Formula:["公式","#be123c"],Fact:["事实","#475569"],Procedure:["步骤","#0f766e"],
+  WorkedExample:["例题","#9333ea"],Misconception:["易错点","#dc2626"]};
+const FIELD = [["aliases","别名"],["definition","定义"],["statement","内容"],["latex","公式"],["symbol","符号"],["unit","单位"],
+  ["conditions","适用条件"],["assumptions","假设"],["correct_understanding","正确理解"],["why_plausible","为什么容易错"],
+  ["problem","题目"],["answer","答案"],["steps","步骤"]];
+const REL = {prerequisites:"前置知识",kind_of:"是一种",part_of:"属于",contrasts_with:"对比",related_to:"相关",explains:"解释",applies_to:"用于",
+  formalizes:"公式化",defines:"定义",derived_from:"推导自",approximates:"近似",based_on:"依据",measured_by:"测量方法",property_of:"性质",
+  indicates:"表明",observed_in:"见于",exemplifies:"例题",about:"关于",distorts:"误解",corrected_by:"纠正"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tex = el => { try { renderMathInElement(el, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}], throwOnError:false}); } catch(e){} };
+const badge = t => { const [n,c] = TYPE[t] || [t,"#64748b"]; return `<span class="badge" style="background:${c}">${esc(n)}</span>`; };
+let BOOKS = {}, last = null, net = null;
+
+async function init(){
+  const r = await (await fetch("/api/books")).json();
+  BOOKS = r.books; $("#wikiinfo").textContent = "知识库：" + r.wiki;
+  $("#book").innerHTML = Object.entries(BOOKS).map(([k,v]) => `<option value="${k}">${esc(v.title)}</option>`).join("");
+  showExamples();
+}
+function showExamples(){
+  const b = BOOKS[$("#book").value]; if (!b) return;
+  $("#ex").innerHTML = b.examples.map(q => `<span class="chip">${esc(q)}</span>`).join("");
+  document.querySelectorAll("#ex .chip").forEach(c => c.onclick = () => { $("#q").value = c.textContent; ask(); });
+}
+async function ask(){
+  const q = $("#q").value.trim(); if (!q) return;
+  $("#go").disabled = true; const t0 = Date.now();
+  const wait = () => $("#ansPanel").innerHTML = `<div class="empty">正在查卡片、组织回答… 已等 ${Math.round((Date.now()-t0)/1000)} 秒<br><span style="font-size:13px">服务器在跑实验时会慢一些（可能要一两分钟），请耐心等待</span></div>`;
+  wait(); const timer = setInterval(wait, 1000);
+  try {
+    const r = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({q, book:$("#book").value, compare_raw:$("#cmp").checked})});
+    if (!r.ok) throw new Error(await r.text());
+    last = await r.json(); clearInterval(timer); render();
+  } catch(e) { $("#ansPanel").innerHTML = `<div class="empty">没连上服务器：${esc(e.message)}<br><span style="font-size:13px">请确认 aTrust 已连接、连接 fstar 的通道命令还在运行</span></div>`; }
+  clearInterval(timer); $("#go").disabled = false;
+}
+function answerHtml(s){ return esc(s).replace(/\[(\d+)\]/g, (m,n) => `<span class="ref" data-n="${n}">${n}</span>`); }
+function render(){
+  const wiki = `<h2>依据知识卡片的回答</h2><div class="answer">${answerHtml(last.answer)}</div>`;
+  $("#ansPanel").innerHTML = last.raw
+    ? `<div class="cmp"><div>${wiki}</div><div class="raw"><h2>直接翻原书的回答</h2><div class="answer">${esc(last.raw.answer)}</div></div></div>`
+    : wiki;
+  document.querySelectorAll(".ref").forEach(x => x.onclick = () => showCard(last.cards[+x.dataset.n - 1]));
+  $("#cards").innerHTML = last.cards.map((c,k) => `<div class="crow" data-k="${k}"><span class="muted">[${c.n}]</span>${badge(c.type)}<span>${esc(c.label)}</span></div>`).join("");
+  document.querySelectorAll(".crow").forEach(x => x.onclick = () => showCard(last.cards[+x.dataset.k]));
+  tex($("#ansPanel")); drawGraph();
+}
+function drawGraph(){
+  const nodes = last.graph.nodes.map(n => { const c = (TYPE[n.type]||["","#64748b"])[1];
+    return {id:n.i, label:(n.n ? `[${n.n}] ` : "") + n.label, color: n.n ? {background:c, border:c} : {background:"transparent", border:c},
+      font:{color: getComputedStyle(document.body).color, size: n.n ? 14 : 11}, shape:"dot", size: n.n ? 13 : 8, borderWidth:2}; });
+  const edges = last.graph.edges.map(e => ({from:e.from, to:e.to, title:e.rel, arrows:{to:{scaleFactor:.5}}, color:{color:"#9aa3b5", highlight:"#2f6fde"}, width:1, smooth:{type:"continuous"}}));
+  net = new vis.Network($("#graph"), {nodes:new vis.DataSet(nodes), edges:new vis.DataSet(edges)},
+    {physics:{stabilization:{iterations:200}, barnesHut:{springLength:140}}, interaction:{hover:true}});
+  net.on("click", async p => { if (!p.nodes.length) return; const i = p.nodes[0];
+    const hit = last.cards.find(c => c.i === i);
+    showCard(hit || await (await fetch(`/api/card/${$("#book").value}/${i}`)).json()); });
+}
+function val(v){
+  if (Array.isArray(v)) return v.map(x => typeof x === "object" ? esc(JSON.stringify(x)) : esc(x)).join("；");
+  if (v && typeof v === "object") return esc(JSON.stringify(v));
+  return esc(v);
+}
+function showCard(c){
+  if (!c) return; const f = c.front || {}; let h = `${badge(c.type)} <span class="muted">${esc(c.chapter)}</span><div class="lab">${esc(c.label)}</div>`;
+  for (const [k,name] of FIELD) if (f[k] != null && f[k] !== "") {
+    if (k === "latex") h += `<div class="field"><b>${name}</b>$$${f[k]}$$</div>`;
+    else if (k === "steps") h += `<div class="field"><b>${name}</b><ol>${f[k].map(s => `<li>${val(s)}</li>`).join("")}</ol></div>`;
+    else h += `<div class="field"><b>${name}</b>${val(f[k])}</div>`;
+  }
+  if (Array.isArray(f.variables) && f.variables.length) h += `<div class="field"><b>变量</b><table>${f.variables.map(v => `<tr><td>$${esc(v.symbol)}$</td><td>${esc(v.meaning)}</td><td class="muted">${esc(v.unit||"")}</td></tr>`).join("")}</table></div>`;
+  if (Array.isArray(f.values) && f.values.length) h += `<div class="field"><b>数据</b><table>${f.values.map(v => `<tr><td>${esc(v.quantity)}</td><td>${esc(v.value ?? ((v.min??"")+"~"+(v.max??"")))} ${esc(v.unit||"")}</td><td class="muted">${esc(v.condition||"")}</td></tr>`).join("")}</table></div>`;
+  if (Array.isArray(f.effects) && f.effects.length) h += `<div class="field"><b>因果</b>${f.effects.map(e => `${esc(e.cause)} → ${esc(e.effect)}（${esc(e.polarity||"")}）`).join("；")}</div>`;
+  const L = c.links || [];
+  if (L.length) h += `<div class="field"><b>连线</b>${L.map(l => `<span class="lk" data-i="${l.i}">${l.dir === "out" ? `${esc(l.rel)} → ` : `← ${esc(l.rel)} `}${badge(l.type)} ${esc(l.label)}</span>`).join("")}</div>`;
+  if (c.body && c.body.trim()) h += `<div class="field muted">${esc(c.body.trim())}</div>`;
+  const srcs = Array.isArray(f.sources) ? f.sources : [];
+  if (srcs.length) h += `<div class="field"><b>原书出处</b></div>` + srcs.map(s => `<div class="src"><button data-p="${esc(s.page)}" data-q="${esc(s.quote)}">第 ${esc(s.page)} 页</button>${esc(s.quote)}</div>`).join("");
+  $("#detail").innerHTML = h; tex($("#detail"));
+  document.querySelectorAll(".src button").forEach(b => b.onclick = () => openPage(b.dataset.p, b.dataset.q));
+  document.querySelectorAll(".lk").forEach(x => x.onclick = async () => showCard(await (await fetch(`/api/card/${$("#book").value}/${x.dataset.i}`)).json()));
+  document.querySelectorAll(".crow").forEach(x => x.classList.toggle("on", last && last.cards[+x.dataset.k] && last.cards[+x.dataset.k].key === c.key));
+}
+function openPage(p, q){
+  const page = String(p).split(/[-–,]/)[0];
+  $("#mq").innerHTML = `原书第 ${esc(p)} 页　引文：<mark>${esc(q)}</mark>`; tex($("#mq"));
+  $("#mimg").src = `/api/page/${$("#book").value}/${page}`; $("#modal").style.display = "flex";
+}
+$("#modal").onclick = () => $("#modal").style.display = "none";
+$("#go").onclick = ask; $("#q").onkeydown = e => { if (e.key === "Enter") ask(); };
+$("#book").onchange = showExamples;
+init();
+</script>
+</body>
+</html>

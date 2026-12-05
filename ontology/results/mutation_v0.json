@@ -1,0 +1,210 @@
+[
+ {
+  "mutation": "删除出处",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C3-source"
+  ]
+ },
+ {
+  "mutation": "引文改成编造的句子",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P1-grounding"
+  ]
+ },
+ {
+  "mutation": "引文页码写错",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P1-grounding"
+  ]
+ },
+ {
+  "mutation": "概念缺定义",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-concept"
+  ]
+ },
+ {
+  "mutation": "公式缺变量说明",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-formula"
+  ]
+ },
+ {
+  "mutation": "变量符号不在公式里",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P2-variables"
+  ]
+ },
+ {
+  "mutation": "先修互相指向（2 环）",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C7-prerequisite"
+  ]
+ },
+ {
+  "mutation": "先修 3 环",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C7-prerequisite"
+  ]
+ },
+ {
+  "mutation": "关系指向不存在的卡片",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C2-id",
+   "C2-label",
+   "C3-source",
+   "C4-topic",
+   "C9-dangling"
+  ]
+ },
+ {
+  "mutation": "explains 从概念卡发出（主体类型错）",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C1-single-type",
+   "C5-principle"
+  ]
+ },
+ {
+  "mutation": "错误理解歪曲另一条错误理解",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-misconception"
+  ]
+ },
+ {
+  "mutation": "错误理解没说歪曲了什么",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-misconception"
+  ]
+ },
+ {
+  "mutation": "原理类别取值非法",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-principle"
+  ]
+ },
+ {
+  "mutation": "单位无法解析",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P4-unit"
+  ]
+ },
+ {
+  "mutation": "LaTeX 括号不配对",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P2-variables",
+   "P3-latex"
+  ]
+ },
+ {
+  "mutation": "出现未知字段",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C0-unknown-field"
+  ]
+ },
+ {
+  "mutation": "两张卡同名（重复建卡）",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C12-unique-name"
+  ]
+ },
+ {
+  "mutation": "“是一种”成环",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C8-taxonomy"
+  ]
+ },
+ {
+  "mutation": "量值下限大于上限",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-value"
+  ]
+ },
+ {
+  "mutation": "方法只有一步",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-procedure"
+  ]
+ },
+ {
+  "mutation": "例题没指向任何知识",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-example"
+  ]
+ },
+ {
+  "mutation": "类型错：公式卡标成事实卡",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C1-single-type"
+  ]
+ },
+ {
+  "mutation": "细分类型错：物理量标成过程",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C1-single-type"
+  ]
+ },
+ {
+  "mutation": "事实数值写错（10^6 改成 10^9）",
+  "kind": "semantic",
+  "detected": false,
+  "by": []
+ },
+ {
+  "mutation": "先修方向写反",
+  "kind": "semantic",
+  "detected": false,
+  "by": []
+ },
+ {
+  "mutation": "因果方向写反",
+  "kind": "semantic",
+  "detected": false,
+  "by": []
+ }
+]

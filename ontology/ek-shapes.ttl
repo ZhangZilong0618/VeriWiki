@@ -1,0 +1,232 @@
+@prefix ek:   <https://edu-llm-wiki.org/ontology/edu-onto-v3#> .
+@prefix eo:   <https://edu-llm-wiki.org/ontology/edu-onto-v2#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ekc:  <https://edu-llm-wiki.org/ontology/edu-onto-v3/shapes#> .
+
+# Closed-world constraints for compiled course wikis (run with RDFS inference over
+# ek-core.ttl). Each shape carries sh:name = constraint id used in reports and
+# rewards. Severity: sh:Violation = the card is malformed; sh:Warning = allowed
+# but suspicious.
+
+ekc: sh:declare [ sh:prefix "ek" ; sh:namespace "https://edu-llm-wiki.org/ontology/edu-onto-v3#"^^xsd:anyURI ] ,
+                [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+                [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
+
+# --- C1 typing --------------------------------------------------------------
+ekc:SingleTypeShape a sh:NodeShape ;
+    sh:name "C1-single-type" ;
+    sh:targetClass ek:KnowledgeUnit ;
+    sh:sparql [
+        sh:message "卡片同时属于多个互斥类型" ;
+        sh:prefixes ekc: ;
+        sh:select """
+            SELECT $this WHERE {
+              { SELECT $this (COUNT(DISTINCT ?t) AS ?n) WHERE {
+                  $this rdf:type ?t .
+                  FILTER (?t IN (ek:Concept, ek:Principle, ek:Formula, ek:Fact, ek:Procedure, ek:WorkedExample, ek:Misconception)) }
+                GROUP BY $this }
+              FILTER (?n != 1)
+            }""" ] ,
+      [
+        sh:message "卡片同时属于多个概念细分类型" ;
+        sh:prefixes ekc: ;
+        sh:select """
+            SELECT $this WHERE {
+              { SELECT $this (COUNT(DISTINCT ?t) AS ?n) WHERE {
+                  $this rdf:type ?t .
+                  FILTER (?t IN (ek:Quantity, ek:MaterialConcept, ek:ProcessConcept)) }
+                GROUP BY $this }
+              FILTER (?n > 1)
+            }""" ] .
+
+# --- C2-C4 fields every card has ---------------------------------------------
+ekc:CardShape a sh:NodeShape ;
+    sh:name "C2-C4-card" ;
+    sh:targetClass ek:KnowledgeUnit ;
+    sh:property [ sh:name "C2-id" ; sh:path ek:cardId ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:pattern "^[a-z0-9][a-z0-9-]{1,80}$" ; sh:message "cardId 缺失或格式不对（小写字母、数字、连字符）" ] ,
+                [ sh:name "C2-label" ; sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:minLength 1 ; sh:maxLength 40 ; sh:message "必须恰有一个 1–40 字的名称" ] ,
+                [ sh:name "C3-source" ; sh:path ek:hasSource ; sh:minCount 1 ; sh:class ek:SourceSpan ;
+                  sh:message "至少要有一处出处" ] ,
+                [ sh:name "C4-topic" ; sh:path ek:inTopic ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ek:Topic ;
+                  sh:message "必须恰好属于一个主题" ] ,
+                [ sh:name "C10-difficulty" ; sh:path ek:difficulty ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1 ; sh:maxInclusive 5 ] ,
+                [ sh:name "C10-bloom" ; sh:path ek:bloomLevel ; sh:maxCount 1 ;
+                  sh:in ( eo:lvRemember eo:lvUnderstand eo:lvApply eo:lvAnalyze eo:lvEvaluate eo:lvCreate ) ] ,
+                [ sh:name "C11-relatedTo-cap" ; sh:path ek:relatedTo ; sh:maxCount 5 ; sh:severity sh:Warning ;
+                  sh:message "relatedTo 用得过多，应改用更具体的关系" ] .
+
+ekc:SourceSpanShape a sh:NodeShape ;
+    sh:name "C3-source-span" ;
+    sh:targetClass ek:SourceSpan ;
+    sh:property [ sh:path ek:inDocument ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ek:Document ] ,
+                [ sh:path ek:quote ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 8 ; sh:maxLength 300 ;
+                  sh:message "引文须为 8–300 字的原文片段" ] ;
+    sh:xone ( [ sh:path ek:page ; sh:minCount 1 ] [ sh:path ek:locator ; sh:minCount 1 ] ) .
+
+# --- C5 type-specific required fields ----------------------------------------
+ekc:ConceptShape a sh:NodeShape ; sh:name "C5-concept" ; sh:targetClass ek:Concept ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 6 ;
+                  sh:message "概念类卡片必须有定义" ] .
+ekc:QuantityShape a sh:NodeShape ; sh:name "C5-quantity" ; sh:targetClass ek:Quantity ;
+    sh:property [ sh:path ek:symbol ; sh:minCount 1 ; sh:message "物理量必须有符号" ] ,
+                [ sh:path ek:unit ; sh:maxCount 1 ] .
+ekc:PrincipleShape a sh:NodeShape ; sh:name "C5-principle" ; sh:targetClass ek:Principle ;
+    sh:property [ sh:path ek:statement ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 10 ] ,
+                [ sh:path ek:principleKind ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "law" "rule" "theorem" "theory" "model" "mechanism" "criterion" ) ] .
+ekc:FormulaShape a sh:NodeShape ; sh:name "C5-formula" ; sh:targetClass ek:Formula ;
+    sh:property [ sh:path ek:latex ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path ek:hasVariable ; sh:minCount 1 ; sh:class ek:Variable ; sh:message "公式必须说明变量" ] .
+ekc:VariableShape a sh:NodeShape ; sh:name "C5-variable" ; sh:targetClass ek:Variable ;
+    sh:property [ sh:path ek:symbol ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path ek:meaning ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] ,
+                [ sh:path ek:refersTo ; sh:maxCount 1 ; sh:class ek:Quantity ] .
+ekc:FactShape a sh:NodeShape ; sh:name "C5-fact" ; sh:targetClass ek:Fact ;
+    sh:property [ sh:path ek:statement ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 6 ] ,
+                [ sh:path ek:hasValue ; sh:class ek:QuantityValue ] .
+ekc:QuantityValueShape a sh:NodeShape ; sh:name "C5-value" ; sh:targetClass ek:QuantityValue ;
+    sh:property [ sh:path ek:ofQuantity ; sh:maxCount 1 ; sh:class ek:Quantity ;
+                  sh:message "ofQuantity 必须指向物理量卡片" ] ,
+                [ sh:path ek:unit ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:xone ( [ sh:path ek:ofQuantity ; sh:minCount 1 ] [ sh:path ek:quantityName ; sh:minCount 1 ] ) ;
+    sh:or ( [ sh:path ek:numericValue ; sh:minCount 1 ] [ sh:path ek:minValue ; sh:minCount 1 ] [ sh:path ek:maxValue ; sh:minCount 1 ] ) ;
+    sh:sparql [ sh:message "范围下限大于上限" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:minValue ?a ; ek:maxValue ?b . FILTER (?a > ?b) }" ] .
+ekc:ProcedureShape a sh:NodeShape ; sh:name "C5-procedure" ; sh:targetClass ek:Procedure ;
+    sh:property [ sh:path ek:hasStep ; sh:minCount 2 ; sh:class ek:Step ; sh:message "方法至少两步" ] ,
+                [ sh:path ek:procedureKind ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "experiment" "test_standard" "calculation" "algorithm" "fabrication" "analysis" ) ] ;
+    sh:sparql [ sh:message "步骤序号重复" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:hasStep ?a , ?b . ?a ek:stepOrder ?o . ?b ek:stepOrder ?o . FILTER (?a != ?b) }" ] .
+ekc:StepShape a sh:NodeShape ; sh:name "C5-step" ; sh:targetClass ek:Step ;
+    sh:property [ sh:path ek:stepOrder ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path ek:stepText ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] .
+ekc:ExampleShape a sh:NodeShape ; sh:name "C5-example" ; sh:targetClass ek:WorkedExample ;
+    sh:property [ sh:path ek:problem ; sh:minCount 1 ] ,
+                [ sh:path ek:exemplifies ; sh:minCount 1 ; sh:class ek:KnowledgeUnit ; sh:message "例题必须指出演示哪条知识" ] .
+ekc:MisconceptionShape a sh:NodeShape ; sh:name "C5-misconception" ; sh:targetClass ek:Misconception ;
+    sh:property [ sh:path ek:statement ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path ek:correctUnderstanding ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path ek:distorts ; sh:minCount 1 ; sh:class ek:KnowledgeUnit ; sh:message "错误理解必须指出歪曲了哪条知识" ] ;
+    sh:sparql [ sh:message "错误理解不能歪曲另一条错误理解" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:distorts ?k . ?k a ek:Misconception }" ] ,
+              [ sh:message "错误陈述与正确理解相同" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:statement ?s ; ek:correctUnderstanding ?c . FILTER (str(?s) = str(?c)) }" ] .
+ekc:CausalShape a sh:NodeShape ; sh:name "C5-causal" ; sh:targetClass ek:CausalStatement ;
+    sh:property [ sh:path ek:cause ; sh:maxCount 1 ; sh:class ek:KnowledgeUnit ] ,
+                [ sh:path ek:effect ; sh:maxCount 1 ; sh:class ek:KnowledgeUnit ] ,
+                [ sh:path ek:polarity ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "increases" "decreases" "causes" "enables" "inhibits" ) ] ;
+    sh:xone ( [ sh:path ek:cause ; sh:minCount 1 ] [ sh:path ek:causeName ; sh:minCount 1 ] ) ;
+    sh:sparql [ sh:message "原因与结果相同" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:cause ?x ; ek:effect ?x }" ] .
+
+# --- C6 domain/range of card relations (closed world) -------------------------
+ekc:RelationShape a sh:NodeShape ; sh:name "C6-relations" ; sh:targetClass ek:KnowledgeUnit ;
+    sh:property [ sh:path ek:hasPrerequisite ; sh:class ek:KnowledgeUnit ] ,
+                [ sh:path ek:contrastsWith ; sh:class ek:KnowledgeUnit ] ,
+                [ sh:path ek:relatedTo ; sh:class ek:KnowledgeUnit ] ,
+                [ sh:path ek:indicates ; sh:class ek:Concept ] ,
+                [ sh:path ek:observedIn ; sh:class ek:MaterialConcept ] ,
+                [ sh:path ek:isAbout ; sh:nodeKind sh:IRI ] .
+ekc:ConceptRelShape a sh:NodeShape ; sh:name "C6-concept-relations" ; sh:targetSubjectsOf ek:isKindOf , ek:partOf ;
+    sh:class ek:Concept ;
+    sh:property [ sh:path ek:isKindOf ; sh:class ek:Concept ] , [ sh:path ek:partOf ; sh:class ek:Concept ] .
+ekc:ExplainsShape a sh:NodeShape ; sh:name "C6-explains" ; sh:targetSubjectsOf ek:explains ; sh:class ek:Principle .
+ekc:AppliesShape a sh:NodeShape ; sh:name "C6-appliesTo" ; sh:targetSubjectsOf ek:appliesTo ;
+    sh:or ( [ sh:class ek:Principle ] [ sh:class ek:Formula ] [ sh:class ek:Procedure ] ) ;
+    sh:property [ sh:path ek:appliesTo ; sh:class ek:Concept ] .
+ekc:FormulaRelShape a sh:NodeShape ; sh:name "C6-formula-relations" ;
+    sh:targetSubjectsOf ek:formalizes , ek:defines , ek:approximates , ek:derivedFrom ;
+    sh:class ek:Formula ;
+    sh:property [ sh:path ek:formalizes ; sh:class ek:Principle ] ,
+                [ sh:path ek:defines ; sh:class ek:Quantity ] ,
+                [ sh:path ek:approximates ; sh:class ek:Formula ] ,
+                [ sh:path ek:derivedFrom ; sh:or ( [ sh:class ek:Formula ] [ sh:class ek:Principle ] ) ] .
+ekc:QuantityRelShape a sh:NodeShape ; sh:name "C6-quantity-relations" ; sh:targetSubjectsOf ek:measuredBy , ek:propertyOf ;
+    sh:class ek:Quantity ;
+    sh:property [ sh:path ek:measuredBy ; sh:class ek:Procedure ] , [ sh:path ek:propertyOf ; sh:class ek:Concept ] .
+ekc:BasedOnShape a sh:NodeShape ; sh:name "C6-basedOn" ; sh:targetSubjectsOf ek:basedOn ;
+    sh:or ( [ sh:class ek:Procedure ] [ sh:class ek:WorkedExample ] [ sh:class ek:Formula ] ) ;
+    sh:property [ sh:path ek:basedOn ; sh:class ek:KnowledgeUnit ] .
+ekc:EffectShape a sh:NodeShape ; sh:name "C5-causal-effect" ; sh:targetClass ek:CausalStatement ;
+    sh:xone ( [ sh:path ek:effect ; sh:minCount 1 ] [ sh:path ek:effectName ; sh:minCount 1 ] ) .
+ekc:ExemplifiesShape a sh:NodeShape ; sh:name "C6-exemplifies" ; sh:targetSubjectsOf ek:exemplifies ;
+    sh:or ( [ sh:class ek:WorkedExample ] [ sh:class ek:Fact ] ) .
+ekc:AboutShape a sh:NodeShape ; sh:name "C6-about" ; sh:targetSubjectsOf ek:about ; sh:class ek:Fact ;
+    sh:property [ sh:path ek:about ; sh:class ek:KnowledgeUnit ] .
+ekc:DistortsShape a sh:NodeShape ; sh:name "C6-distorts" ; sh:targetSubjectsOf ek:distorts , ek:correctedBy ; sh:class ek:Misconception .
+
+# --- C7/C8 graph-level constraints --------------------------------------------
+ekc:PrereqShape a sh:NodeShape ; sh:name "C7-prerequisite" ; sh:targetSubjectsOf ek:hasPrerequisite ;
+    sh:sparql [ sh:message "先修关系成环" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:hasPrerequisite+ $this }" ] .
+ekc:PrereqDirectionShape a sh:NodeShape ; sh:name "C7-prerequisite-direction" ; sh:severity sh:Warning ;
+    sh:targetSubjectsOf ek:hasPrerequisite ;
+    sh:sparql [ sh:message "先修指向了自己的下位概念，方向可能反了" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:hasPrerequisite ?b . ?b ek:isKindOf $this }" ] .
+ekc:TaxonomyShape a sh:NodeShape ; sh:name "C8-taxonomy" ; sh:targetSubjectsOf ek:isKindOf , ek:partOf ;
+    sh:sparql [ sh:message "“是一种”关系成环" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:isKindOf ?x . ?x ek:isKindOf* $this }" ] ,
+              [ sh:message "“组成部分”关系成环" ; sh:prefixes ekc: ;
+                sh:select "SELECT $this WHERE { $this ek:partOf ?x . ?x ek:partOf* $this }" ] .
+
+
+ekc:TaxonomySubtypeShape a sh:NodeShape ; sh:name "C8-taxonomy-subtype" ; sh:severity sh:Warning ;
+    sh:targetSubjectsOf ek:isKindOf ;
+    sh:sparql [ sh:message "“是一种”连接了不同的概念细分类型" ; sh:prefixes ekc: ;
+                sh:select """SELECT $this WHERE { $this ek:isKindOf ?b .
+                    FILTER (?t IN (ek:Quantity, ek:MaterialConcept, ek:ProcessConcept))
+                    { $this a ?t FILTER NOT EXISTS { ?b a ?t } } UNION { ?b a ?t FILTER NOT EXISTS { $this a ?t } } }""" ] .
+
+# --- C9 no dangling references, C12 unique names -------------------------------
+ekc:DanglingShape a sh:NodeShape ; sh:name "C9-dangling" ; sh:targetClass ek:KnowledgeUnit ;
+    sh:sparql [ sh:message "关系指向了不存在的卡片" ; sh:prefixes ekc: ;
+                sh:select """SELECT $this ?value WHERE {
+                    $this ?p ?value .
+                    FILTER (?p IN (ek:hasPrerequisite, ek:isKindOf, ek:partOf, ek:contrastsWith, ek:relatedTo, ek:explains, ek:appliesTo, ek:formalizes, ek:defines, ek:derivedFrom, ek:approximates, ek:basedOn, ek:measuredBy, ek:propertyOf, ek:indicates, ek:observedIn, ek:exemplifies, ek:about, ek:distorts, ek:correctedBy)) FILTER NOT EXISTS { ?value ek:cardId ?any } }""" ] .
+ekc:UniqueNameShape a sh:NodeShape ; sh:name "C12-unique-name" ; sh:targetClass ek:KnowledgeUnit ;
+    sh:sparql [ sh:message "同一课程中有同名同类卡片（可能重复建卡）" ; sh:prefixes ekc: ;
+                sh:select """SELECT $this WHERE { $this skos:prefLabel ?l ; ek:inTopic/skos:broader* ?c ; a ?t .
+                    ?other skos:prefLabel ?l2 ; ek:inTopic/skos:broader* ?c ; a ?t . ?c a ek:Topic .
+                    FILTER (?t IN (ek:Concept, ek:Principle, ek:Formula, ek:Fact, ek:Procedure, ek:WorkedExample, ek:Misconception))
+                    FILTER NOT EXISTS { ?c skos:broader ?up }
+                    FILTER (?other != $this && lcase(str(?l)) = lcase(str(?l2))) }""" ] .
+
+# --- R recommended content (sh:Info; v3.2, 2026-10-25) -------------------------
+# Not errors: a card without these is still well-formed (validity counts sh:Violation only, so every evaluation so
+# far is unchanged). They state what a card of each type is FOR in this ontology, i.e. what the competency questions
+# need to traverse (taxonomy, what a principle explains / applies to, what a formula expresses, what an example or
+# procedure rests on, how a misconception is corrected). Used as the completeness term of the RL reward.
+ekc:R1 a sh:NodeShape ; sh:name "R1-concept-placed" ; sh:severity sh:Info ; sh:targetClass ek:Concept ;
+    sh:message "概念未放进概念体系（是一种 / 组成部分 / 对比 / 属于哪个对象的性质 / 用什么方法测）" ;
+    sh:or ( [ sh:path ek:isKindOf ; sh:minCount 1 ] [ sh:path ek:partOf ; sh:minCount 1 ] [ sh:path ek:contrastsWith ; sh:minCount 1 ]
+            [ sh:path ek:propertyOf ; sh:minCount 1 ] [ sh:path ek:measuredBy ; sh:minCount 1 ] ) .
+ekc:R2 a sh:NodeShape ; sh:name "R2-quantity-unit" ; sh:severity sh:Info ; sh:targetClass ek:Quantity ;
+    sh:property [ sh:path ek:unit ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "物理量未给单位（无量纲写 1）" ] .
+ekc:R3 a sh:NodeShape ; sh:name "R3-principle-scope" ; sh:severity sh:Info ; sh:targetClass ek:Principle ;
+    sh:message "原理未说明解释什么或适用于什么" ;
+    sh:or ( [ sh:path ek:explains ; sh:minCount 1 ] [ sh:path ek:appliesTo ; sh:minCount 1 ] ) .
+ekc:R4 a sh:NodeShape ; sh:name "R4-formula-meaning" ; sh:severity sh:Info ; sh:targetClass ek:Formula ;
+    sh:message "公式未说明表达哪条原理、定义哪个量、或由什么推导" ;
+    sh:or ( [ sh:path ek:formalizes ; sh:minCount 1 ] [ sh:path ek:defines ; sh:minCount 1 ]
+            [ sh:path ek:derivedFrom ; sh:minCount 1 ] [ sh:path ek:basedOn ; sh:minCount 1 ] ) .
+ekc:R5 a sh:NodeShape ; sh:name "R5-fact-about" ; sh:severity sh:Info ; sh:targetClass ek:Fact ;
+    sh:property [ sh:path ek:about ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "事实未指出讲的是哪条知识" ] .
+ekc:R6 a sh:NodeShape ; sh:name "R6-procedure-basis" ; sh:severity sh:Info ; sh:targetClass ek:Procedure ;
+    sh:property [ sh:path ek:basedOn ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "方法未指出依据的原理" ] .
+ekc:R7 a sh:NodeShape ; sh:name "R7-example-solution" ; sh:severity sh:Info ; sh:targetClass ek:WorkedExample ;
+    sh:property [ sh:path ek:hasStep ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "例题没有解题步骤" ] ,
+                [ sh:path ek:answer ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "例题没有答案" ] .
+ekc:R8 a sh:NodeShape ; sh:name "R8-example-basis" ; sh:severity sh:Info ; sh:targetClass ek:WorkedExample ;
+    sh:property [ sh:path ek:basedOn ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "例题未指出用到的原理或公式" ] .
+ekc:R9 a sh:NodeShape ; sh:name "R9-misconception-fix" ; sh:severity sh:Info ; sh:targetClass ek:Misconception ;
+    sh:property [ sh:path ek:correctedBy ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "错误理解未指出由哪条知识纠正" ] ,
+                [ sh:path ek:whyPlausible ; sh:minCount 1 ; sh:severity sh:Info ; sh:message "错误理解未说明为什么容易犯" ] .

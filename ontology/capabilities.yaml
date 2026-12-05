@@ -1,0 +1,43 @@
+# Capability registry (2026-10-26, curriculum plan v1, docs/本体课程化训练方案_v1.md)
+# Every check of the ontology (SHACL shape names in ek-shapes.ttl, programmatic checks in validate.py / cards.py)
+# belongs to exactly one capability. scripts/build_tasks.py refuses to run if a check is missing here, so the
+# curriculum follows the ontology when it changes.
+capabilities:
+  A1-segment-type:
+    name: 拆分与定类型
+    what: 一节原文拆成哪些知识点，每个是 10 种卡片里的哪一种
+    checks: [C1-single-type, C2-C4-card, C12-unique-name, C8-taxonomy, C8-taxonomy-subtype, C0-type]
+  A2-schema:
+    name: 格式与字段
+    what: 按本体允许的字段写出读得出来的卡片
+    checks: [C0-parse, C0-unparsed, C0-duplicate-id, C0-unknown-field, C0-field-for-type, C0-value, C0-topic, C0-doc,
+             C0-link-by-label, C2-id, C2-label, C4-topic, C10-bloom, C10-difficulty, C11-relatedTo-cap,
+             C5-concept, C5-quantity, C5-principle, C5-formula, C5-fact, C5-procedure, C5-step, C5-example,
+             C5-misconception, C5-causal, C5-causal-effect]
+  A3-grounding:
+    name: 溯源
+    what: 引文逐字来自原文、页码标对、引文能支撑卡片
+    checks: [P1-grounding, C3-source, C3-source-span]
+    task: src/cwc/tasks/grounding.py
+  A4-fidelity:
+    name: 数值和公式忠实
+    what: 数字、单位、公式和原文一致
+    checks: [P2-variables, P3-latex, P4-unit, P6-number, C5-value, C5-variable]
+    shared: [C5-value]   # also part of A2: a value field that is not a number is a schema error and a fidelity error
+  A5-relations:
+    name: 关系
+    what: 关系类型用对、方向对、目标存在
+    checks: [C6-relations, C6-concept-relations, C6-explains, C6-appliesTo, C6-formula-relations,
+             C6-quantity-relations, C6-basedOn, C6-exemplifies, C6-about, C6-distorts,
+             C7-prerequisite, C7-prerequisite-direction, P5-forward, C9-dangling]
+    task: src/cwc/tasks/relations.py
+  A6-completeness:
+    name: 该写的内容写全
+    what: 每类卡片该写的内容（本体推荐，sh:Info）写全
+    checks: [R1-concept-placed, R2-quantity-unit, R3-principle-scope, R4-formula-meaning, R5-fact-about,
+             R6-procedure-basis, R7-example-solution, R8-example-basis, R9-misconception-fix]
+  A7-coverage:
+    name: 覆盖原文
+    what: 不漏掉可考的知识点（节级，由程序计算引文覆盖原文的比例）
+    checks: []
+    measure: rewards.quote_coverage

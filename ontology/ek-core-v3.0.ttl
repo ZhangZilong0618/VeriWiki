@@ -1,0 +1,382 @@
+@prefix ek:      <https://edu-llm-wiki.org/ontology/edu-onto-v3#> .
+@prefix eo:      <https://edu-llm-wiki.org/ontology/edu-onto-v2#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix pmd:     <https://w3id.org/pmd/co/> .
+
+# =============================================================================
+# EduOnto v3 — knowledge module (ek:)
+# Course knowledge as typed "cards" compiled from teaching materials.
+#
+# Design decisions
+#  D1  A card is an information content entity (IAO_0000030): it is ABOUT a
+#      domain thing (a dislocation, a steel), it is not the thing. Domain
+#      ontologies (PMD-CO, BFO) are linked with ek:isAbout, never by subclassing.
+#  D2  Seven top-level card types, pairwise disjoint. Concept has three
+#      optional, disjoint refinements (Quantity, MaterialConcept,
+#      ProcessConcept); "Concept" alone is always a correct, if coarse, type.
+#  D3  Every card must cite at least one SourceSpan with a verbatim quote, so
+#      grounding can be checked mechanically against the source page.
+#  D4  Classes reused unchanged from edu-onto-v2 are declared owl:equivalentClass.
+#      v2 properties whose domain/range v3 widens are linked by ek:refinesV2
+#      (annotation only) to avoid importing v2's narrower domains.
+#  D5  OWL states what the terms mean; constraints that need closed-world
+#      checking (required fields, acyclicity, no dangling links) live in
+#      ek-shapes.ttl (SHACL) and checks.py.
+# =============================================================================
+
+<https://edu-llm-wiki.org/ontology/edu-onto-v3>
+    a owl:Ontology ;
+    owl:versionInfo "3.0.0-draft (2026-10-24)" ;
+    rdfs:label "EduOnto v3 — course knowledge module"@en , "EduOnto v3 课程知识模块"@zh ;
+    dcterms:description "Typed knowledge cards compiled from course materials; reuses SKOS, PROV-O and IAO; aligned to edu-onto-v2, BFO and PMD-CO."@en ;
+    rdfs:seeAlso <https://edu-llm-wiki.org/ontology/edu-onto-v2> .
+
+ek:decisionTest a owl:AnnotationProperty ;
+    rdfs:label "判定测试"@zh , "decision test"@en ;
+    rdfs:comment "Operational test for assigning a card to this type; written for both annotators and LLM compilers."@en .
+ek:refinesV2 a owl:AnnotationProperty ;
+    rdfs:label "细化 v2 术语"@zh , "refines v2 term"@en .
+ek:typicallyAbout a owl:AnnotationProperty ;
+    rdfs:label "通常描述的领域实体"@zh , "typically about"@en ;
+    rdfs:comment "Upper-ontology class that cards of this type usually describe (no logical commitment)."@en .
+
+# -----------------------------------------------------------------------------
+# 1. Card types
+# -----------------------------------------------------------------------------
+ek:KnowledgeUnit a owl:Class ;
+    rdfs:subClassOf obo:IAO_0000030 , prov:Entity ;
+    owl:equivalentClass eo:KnowledgeUnit ;
+    rdfs:label "知识单元"@zh , "knowledge unit"@en ;
+    skos:definition "从课程资料编译出的、可独立学习和检验的一条知识；Wiki 中的一张卡片。"@zh .
+
+ek:Concept a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    owl:equivalentClass eo:Concept ;
+    rdfs:label "概念"@zh , "concept"@en ;
+    skos:definition "对一类事物、性质、过程或抽象对象的界定，回答“X 是什么”。"@zh ;
+    ek:decisionTest "核心内容能写成“X 是……”的定义，主语是一类东西而非某个具体个体；考查方式是辨认、举例、区分。"@zh ;
+    skos:example "刃型位错；晶界；矩阵的秩"@zh .
+
+ek:Quantity a owl:Class ;
+    rdfs:subClassOf ek:Concept ;
+    rdfs:label "物理量/性能指标"@zh , "quantity"@en ;
+    skos:definition "可以度量或计算、通常有符号和单位的概念（含材料性能指标与数学量）。"@zh ;
+    ek:decisionTest "能问“它是多少”，有符号（如 σs、ρ、r(A)）；无量纲量单位写 1。"@zh ;
+    ek:typicallyAbout obo:BFO_0000019 , pmd:PMD_0020265 ;
+    skos:example "屈服强度 σs；位错密度 ρ；断裂韧度 KIC"@zh .
+
+ek:MaterialConcept a owl:Class ;
+    rdfs:subClassOf ek:Concept ;
+    rdfs:label "材料/物质概念"@zh , "material concept"@en ;
+    skos:definition "一类材料、物质、相或组织组成物。"@zh ;
+    ek:decisionTest "能问“它由什么组成/它有什么性能”，指的是物质本身（低碳钢、铁素体、NaCl），不是物质的性质或结构缺陷。"@zh ;
+    ek:typicallyAbout obo:BFO_0000040 , pmd:PMD_0000000 ;
+    skos:example "铁素体；奥氏体钢；时效铝合金"@zh .
+
+ek:ProcessConcept a owl:Class ;
+    rdfs:subClassOf ek:Concept ;
+    rdfs:label "过程/现象概念"@zh , "process concept"@en ;
+    skos:definition "在时间中发生的一类过程、现象或行为。"@zh ;
+    ek:decisionTest "能问“它在什么条件下发生、如何进行”；可以被引起、被抑制（扩散、再结晶、解理断裂、位错增殖）。"@zh ;
+    ek:typicallyAbout obo:BFO_0000015 ;
+    skos:example "细晶强化；解理断裂；位错增殖"@zh .
+
+ek:Principle a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    owl:equivalentClass eo:Principle ;
+    rdfs:label "原理/规律"@zh , "principle"@en ;
+    skos:definition "可推广的规律、定律、定理、模型、机制或判据，回答“为什么”或“在什么条件下会怎样”。"@zh ;
+    ek:decisionTest "是一个普遍成立的命题（常含“若……则……”或因果），能解释或预测一类现象；只有一个具体数值的陈述是事实，不是原理。"@zh ;
+    skos:example "鲍林第一规则；弗兰克-里德位错增殖机制；Griffith 断裂判据"@zh .
+
+ek:Formula a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    owl:equivalentClass eo:Formula ;
+    rdfs:label "公式"@zh , "formula"@en ;
+    skos:definition "用数学符号表达的定量关系（等式或不等式）。"@zh ;
+    ek:decisionTest "含变量符号、给定数值可以代入计算；公式所表达的规律另建原理卡，用 formalizes 连接。"@zh ;
+    skos:example "霍尔-派奇公式 σs = σi + ky·d^(-1/2)"@zh .
+
+ek:Fact a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    owl:equivalentClass eo:Fact ;
+    rdfs:label "事实"@zh , "fact"@en ;
+    skos:definition "关于具体对象或具体条件的单点陈述，常含数值、范围、命名或分类归属。"@zh ;
+    ek:decisionTest "主语是具体对象或限定条件（“充分退火的多晶金属”“bcc 金属”），考查方式是回忆；去掉条件就不成立。"@zh ;
+    skos:example "充分退火的多晶体金属位错密度约为 10^6～10^8 cm^-2"@zh .
+
+ek:Procedure a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    rdfs:label "方法/步骤"@zh , "procedure"@en ;
+    skos:definition "有先后步骤的操作、试验、计算方法或算法，回答“怎么做”。"@zh ;
+    ek:decisionTest "能写成至少两个有顺序的步骤；考查方式是执行或判断步骤是否正确。"@zh ;
+    ek:typicallyAbout obo:IAO_0000104 , obo:COB_0000082 ;
+    skos:example "室温拉伸试验（GB/T 228）；高斯消元法；杠杆定律计算相对量"@zh .
+
+ek:WorkedExample a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    rdfs:label "例题/案例"@zh , "worked example"@en ;
+    skos:definition "教材中给出的具体题目、计算示例或失效案例，用来演示其他知识的用法。"@zh ;
+    ek:decisionTest "有具体条件和结论，目的是演示另一张卡片；必须用 exemplifies 指向它。"@zh .
+
+ek:Misconception a owl:Class ;
+    rdfs:subClassOf ek:KnowledgeUnit ;
+    rdfs:label "错误理解"@zh , "misconception"@en ;
+    skos:definition "学习者常见的、对某条知识的系统性误解，以及纠正后的正确理解。"@zh ;
+    ek:decisionTest "陈述本身是错的但看起来合理；教材常用“然而事实恰恰相反”“应注意”“不要误认为”引出。"@zh .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ek:Concept ek:Principle ek:Formula ek:Fact ek:Procedure ek:WorkedExample ek:Misconception ) .
+[] a owl:AllDisjointClasses ;
+   owl:members ( ek:Quantity ek:MaterialConcept ek:ProcessConcept ) .
+
+# -----------------------------------------------------------------------------
+# 2. Structured nodes (not cards)
+# -----------------------------------------------------------------------------
+ek:SourceSpan a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "出处片段"@zh , "source span"@en ;
+    skos:definition "资料中的一处具体位置及逐字引文，用于核查卡片是否有据可查。"@zh .
+ek:Document a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "资料"@zh , "document"@en ;
+    skos:definition "一份课程资料：教材、课件、网页教学包等。"@zh .
+ek:Variable a owl:Class ;
+    rdfs:label "公式变量"@zh , "formula variable"@en ;
+    skos:definition "公式中的一个符号及其含义、单位。"@zh .
+ek:QuantityValue a owl:Class ;
+    rdfs:label "量值"@zh , "quantity value"@en ;
+    skos:definition "某物理量在给定条件下的数值或范围及单位。"@zh .
+ek:Step a owl:Class ;
+    rdfs:label "步骤"@zh , "step"@en ;
+    skos:definition "方法或例题中有序号的一步。"@zh .
+ek:CausalStatement a owl:Class ;
+    rdfs:label "因果陈述"@zh , "causal statement"@en ;
+    skos:definition "“A 的变化引起 B 的变化”这类有方向、有条件的因果关系。"@zh .
+ek:Topic a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "主题（课程/章/节）"@zh , "topic"@en ;
+    skos:definition "课程目录中的一个节点；用 skos:broader 组成课程 → 章 → 节的层级。"@zh .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ek:KnowledgeUnit ek:SourceSpan ek:Document ek:Variable ek:QuantityValue ek:Step ek:CausalStatement ek:Topic ) .
+
+# -----------------------------------------------------------------------------
+# 3. Relations between cards
+# -----------------------------------------------------------------------------
+ek:hasPrerequisite a owl:ObjectProperty , owl:IrreflexiveProperty , owl:AsymmetricProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:KnowledgeUnit ;
+    owl:inverseOf ek:prerequisiteOf ;
+    ek:refinesV2 eo:hasPrerequisite ;
+    rdfs:label "先修"@zh , "has prerequisite"@en ;
+    skos:definition "A hasPrerequisite B：不先理解 B 就无法理解 A。只录直接先修；间接先修由传递闭包得到。"@zh .
+ek:prerequisiteOf a owl:ObjectProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:KnowledgeUnit ;
+    ek:refinesV2 eo:prerequisiteOf ;
+    rdfs:label "是……的先修"@zh , "prerequisite of"@en .
+
+ek:isKindOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain ek:Concept ; rdfs:range ek:Concept ;
+    owl:equivalentProperty eo:isA ;
+    rdfs:label "是一种"@zh , "is kind of"@en ;
+    skos:definition "A 是 B 的一种（刃型位错 是一种 位错）。"@zh .
+ek:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain ek:Concept ; rdfs:range ek:Concept ;
+    owl:equivalentProperty eo:partOf ;
+    rdfs:label "是……的组成部分"@zh , "part of"@en  ;
+    skos:definition "A 是 B 的组成部分或一个方面（位错线 是 位错 的组成部分）。与“是一种”不同：部分不是整体的一种。"@zh.
+ek:contrastsWith a owl:ObjectProperty , owl:SymmetricProperty , owl:IrreflexiveProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "易混淆/对比"@zh , "contrasts with"@en ;
+    skos:definition "两条知识常被对比教学或容易混淆（刃型位错 vs 螺型位错）。"@zh .
+ek:relatedTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "相关"@zh , "related to"@en ;
+    skos:definition "弱关联；只有其他关系都不适用时才使用（每张卡最多 5 条）。"@zh .
+
+ek:explains a owl:ObjectProperty ;
+    rdfs:domain ek:Principle ; rdfs:range ek:KnowledgeUnit ;
+    ek:refinesV2 eo:explains ;
+    rdfs:label "解释"@zh , "explains"@en  ;
+    skos:definition "原理说明某个现象、事实或概念为什么如此（霍尔-派奇关系 解释 细晶强化）。"@zh.
+ek:appliesTo a owl:ObjectProperty ;
+    rdfs:domain [ owl:unionOf ( ek:Principle ek:Formula ek:Procedure ) ] ;
+    rdfs:range ek:Concept ;
+    ek:refinesV2 eo:appliesTo ;
+    rdfs:label "适用于"@zh , "applies to"@en  ;
+    skos:definition "原理、公式或方法适用的对象或情境（霍尔-派奇公式 适用于 铁素体为基的钢）。"@zh.
+ek:formalizes a owl:ObjectProperty ;
+    rdfs:domain ek:Formula ; rdfs:range ek:Principle ;
+    owl:equivalentProperty eo:formalizes ;
+    rdfs:label "定量表达"@zh , "formalizes"@en  ;
+    skos:definition "公式是某条原理的定量表达（霍尔-派奇公式 定量表达 霍尔-派奇关系）。"@zh.
+ek:defines a owl:ObjectProperty ;
+    rdfs:domain ek:Formula ; rdfs:range ek:Quantity ;
+    rdfs:label "定义（量）"@zh , "defines"@en ;
+    skos:definition "定义式：公式给出某个量的定义（ρ = L/V 定义位错密度）。"@zh .
+ek:derivedFrom a owl:ObjectProperty ;
+    rdfs:domain ek:Formula ;
+    rdfs:range [ owl:unionOf ( ek:Formula ek:Principle ) ] ;
+    ek:refinesV2 eo:derivedFrom ;
+    rdfs:label "推导自"@zh , "derived from"@en  ;
+    skos:definition "公式由另一公式或原理推导得到（临界切应力公式 推导自 位错弯曲所需切应力公式）。"@zh.
+ek:approximates a owl:ObjectProperty ;
+    rdfs:domain ek:Formula ; rdfs:range ek:Formula ;
+    rdfs:label "近似于"@zh , "approximates"@en ;
+    skos:definition "在附加假设下对另一公式的简化（ρ = n/A 近似 ρ = L/V）。"@zh .
+ek:measuredBy a owl:ObjectProperty ;
+    rdfs:domain ek:Quantity ; rdfs:range ek:Procedure ;
+    rdfs:label "测定方法"@zh , "measured by"@en  ;
+    skos:definition "物理量用哪种方法或试验测定（屈服强度 测定方法 拉伸试验）。"@zh.
+ek:propertyOf a owl:ObjectProperty ;
+    rdfs:domain ek:Quantity ; rdfs:range ek:Concept ;
+    rdfs:label "是……的性质"@zh , "property of"@en  ;
+    skos:definition "物理量是哪类材料或对象的性质（断裂韧度 是 材料 的性质）。"@zh.
+ek:indicates a owl:ObjectProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:Concept ;
+    rdfs:label "可作为……的判据"@zh , "indicates"@en ;
+    skos:definition "诊断关系：观察到 A 可推断 B（冰糖状断口 → 沿晶断裂）。"@zh .
+ek:observedIn a owl:ObjectProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:MaterialConcept ;
+    rdfs:label "见于（材料）"@zh , "observed in"@en  ;
+    skos:definition "现象或事实出现在哪类材料中（弗兰克-里德源 见于 硅、不锈钢等晶体）。"@zh.
+ek:exemplifies a owl:ObjectProperty ;
+    rdfs:domain [ owl:unionOf ( ek:WorkedExample ek:Fact ) ] ;
+    rdfs:range ek:KnowledgeUnit ;
+    ek:refinesV2 eo:exemplifies ;
+    rdfs:label "例示"@zh , "exemplifies"@en  ;
+    skos:definition "例题或具体事实演示了哪条知识。"@zh.
+ek:about a owl:ObjectProperty ;
+    rdfs:domain ek:Fact ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "陈述对象"@zh , "about concept"@en  ;
+    skos:definition "事实陈述的对象是哪张卡片（概念、物理量、原理、公式等）。"@zh.
+ek:distorts a owl:ObjectProperty ;
+    rdfs:domain ek:Misconception ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "歪曲"@zh , "distorts"@en ;
+    skos:definition "错误理解歪曲的是哪条正确知识。"@zh .
+ek:correctedBy a owl:ObjectProperty ;
+    rdfs:domain ek:Misconception ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "由……纠正"@zh , "corrected by"@en  ;
+    skos:definition "用哪条正确知识纠正这个错误理解。"@zh.
+ek:isAbout a owl:ObjectProperty ;
+    rdfs:subPropertyOf obo:IAO_0000136 ;
+    rdfs:domain ek:KnowledgeUnit ;
+    rdfs:label "描述（领域实体）"@zh , "is about"@en ;
+    rdfs:comment "Links a card to a domain-ontology term (e.g. pmd:PMD_0020233 dislocation). Range left open on purpose: targets live in external ontologies."@en .
+
+# -----------------------------------------------------------------------------
+# 4. Relations to structured nodes
+# -----------------------------------------------------------------------------
+ek:hasSource a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:SourceSpan ;
+    rdfs:label "出处"@zh , "has source"@en .
+ek:inDocument a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:SourceSpan ; rdfs:range ek:Document ;
+    rdfs:label "所在资料"@zh .
+ek:inTopic a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:Topic ;
+    rdfs:label "所属主题"@zh , "in topic"@en .
+ek:hasVariable a owl:ObjectProperty ;
+    rdfs:domain ek:Formula ; rdfs:range ek:Variable ;
+    ek:refinesV2 eo:usesVariable ;
+    rdfs:label "变量"@zh , "has variable"@en .
+ek:refersTo a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:Variable ; rdfs:range ek:Quantity ;
+    rdfs:label "对应的量"@zh .
+ek:hasValue a owl:ObjectProperty ;
+    rdfs:domain ek:Fact ; rdfs:range ek:QuantityValue ;
+    rdfs:label "量值"@zh .
+ek:ofQuantity a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:QuantityValue ; rdfs:range ek:Quantity ;
+    rdfs:label "所属的量"@zh .
+ek:hasStep a owl:ObjectProperty ;
+    rdfs:domain [ owl:unionOf ( ek:Procedure ek:WorkedExample ) ] ; rdfs:range ek:Step ;
+    rdfs:label "步骤"@zh .
+ek:assertsCausal a owl:ObjectProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range ek:CausalStatement ;
+    rdfs:label "给出因果陈述"@zh .
+ek:cause a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:CausalStatement ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "原因"@zh .
+ek:effect a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:CausalStatement ; rdfs:range ek:KnowledgeUnit ;
+    rdfs:label "结果"@zh .
+ek:bloomLevel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain ek:KnowledgeUnit ; rdfs:range eo:CognitiveLevel ;
+    rdfs:label "Bloom 认知层级"@zh .
+
+# -----------------------------------------------------------------------------
+# 5. Data properties (labels and definitions reuse skos:prefLabel, skos:altLabel,
+#    skos:definition)
+# -----------------------------------------------------------------------------
+ek:statement a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "陈述"@zh ; rdfs:comment "原理、事实或错误理解的完整陈述句。"@zh .
+ek:principleKind a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Principle ;
+    rdfs:range [ a rdfs:Datatype ; owl:oneOf ( "law" "rule" "theorem" "theory" "model" "mechanism" "criterion" ) ] ;
+    rdfs:label "原理类别"@zh .
+ek:condition a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "适用条件"@zh ; rdfs:comment "成立或适用的条件（温度、晶粒尺寸范围、材料类别等）。"@zh .
+ek:assumption a owl:DatatypeProperty ; rdfs:domain ek:Formula ; rdfs:range xsd:string ;
+    rdfs:label "推导假设"@zh .
+ek:latex a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Formula ; rdfs:range xsd:string ;
+    rdfs:label "LaTeX 表达式"@zh .
+ek:symbol a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "符号"@zh .
+ek:unit a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "单位"@zh ; rdfs:comment "可被 pint 解析的单位串，如 MPa、cm^-2、m^0.5；无量纲写 1。"@zh .
+ek:meaning a owl:DatatypeProperty ; rdfs:domain ek:Variable ; rdfs:range xsd:string ;
+    rdfs:label "含义"@zh .
+ek:quantityName a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:QuantityValue ; rdfs:range xsd:string ;
+    rdfs:label "量的名称"@zh ;
+    skos:definition "量值所属的量没有单独建卡时，直接写它的名称（如“时效温度”）；有卡片时用 ofQuantity。"@zh .
+ek:numericValue a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:QuantityValue ; rdfs:range xsd:double ;
+    rdfs:label "数值"@zh .
+ek:minValue a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:QuantityValue ; rdfs:range xsd:double ;
+    rdfs:label "下限"@zh .
+ek:maxValue a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:QuantityValue ; rdfs:range xsd:double ;
+    rdfs:label "上限"@zh .
+ek:stepOrder a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Step ; rdfs:range xsd:positiveInteger ;
+    rdfs:label "步骤序号"@zh .
+ek:stepText a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Step ; rdfs:range xsd:string ;
+    rdfs:label "步骤内容"@zh .
+ek:procedureKind a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Procedure  ;
+    rdfs:label "方法类别"@zh;
+    rdfs:range [ a rdfs:Datatype ; owl:oneOf ( "experiment" "test_standard" "calculation" "algorithm" "fabrication" "analysis" ) ] .
+ek:standardCode a owl:DatatypeProperty ; rdfs:domain ek:Procedure ; rdfs:range xsd:string ;
+    rdfs:label "标准号"@zh .
+ek:problem a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:WorkedExample ; rdfs:range xsd:string ;
+    rdfs:label "题目"@zh .
+ek:answer a owl:DatatypeProperty ; rdfs:domain ek:WorkedExample ; rdfs:range xsd:string ;
+    rdfs:label "答案"@zh .
+ek:correctUnderstanding a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Misconception ; rdfs:range xsd:string ;
+    rdfs:label "正确理解"@zh .
+ek:whyPlausible a owl:DatatypeProperty ; rdfs:domain ek:Misconception ; rdfs:range xsd:string ;
+    rdfs:label "为什么容易这样想"@zh .
+ek:polarity a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:CausalStatement ;
+    rdfs:range [ a rdfs:Datatype ; owl:oneOf ( "increases" "decreases" "causes" "enables" "inhibits" ) ] ;
+    rdfs:label "方向"@zh ; rdfs:comment "increases：原因增大则结果增大；decreases：原因增大则结果减小。"@zh .
+ek:difficulty a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:KnowledgeUnit ; rdfs:range xsd:integer ;
+    rdfs:label "难度(1-5)"@zh .
+ek:isKeyPoint a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:KnowledgeUnit ; rdfs:range xsd:boolean ;
+    rdfs:label "重点"@zh .
+ek:cardId a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:KnowledgeUnit ; rdfs:range xsd:string ;
+    rdfs:label "卡片编号"@zh .
+ek:page a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:SourceSpan ; rdfs:range xsd:positiveInteger ;
+    rdfs:label "页码（PDF 页序）"@zh .
+ek:locator a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:SourceSpan ; rdfs:range xsd:string ;
+    rdfs:label "定位（网页路径等）"@zh .
+ek:quote a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:SourceSpan ; rdfs:range xsd:string ;
+    rdfs:label "逐字引文"@zh .
+ek:docKind a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Document  ;
+    rdfs:label "资料类别"@zh;
+    rdfs:range [ a rdfs:Datatype ; owl:oneOf ( "textbook" "slides" "webpage" "notes" ) ] .
+ek:topicOrder a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ek:Topic ; rdfs:range xsd:integer ;
+    rdfs:label "目录顺序"@zh .

@@ -1,0 +1,2368 @@
+{
+  "summary": {
+    "method": "base8b",
+    "tag": "base_v2prompt",
+    "split": "test",
+    "calibrated": true,
+    "n": 78,
+    "n_ok": 78,
+    "n_fail": 0,
+    "caps_mean": {
+      "A1-segment-type": 0.2243,
+      "A2-schema": 0.0,
+      "A3-grounding": 0.1317,
+      "A4-fidelity": 0.1535,
+      "A5-relations": 0.0565,
+      "A6-completeness": 0.144,
+      "A7-coverage": 0.0912
+    },
+    "overall_raw_mean": 0.0532,
+    "overall_rl_mean": 0.0,
+    "trunc_rate": 0.7051,
+    "truncated_sections": 55,
+    "valid_card_rate": 0.0139,
+    "violations_per_100_attempted": 22.66
+  },
+  "records": [
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s01",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0123,
+        "A3-grounding": 0.0109,
+        "A4-fidelity": 0.0123,
+        "A5-relations": 0.0075,
+        "A6-completeness": 0.0123,
+        "A7-coverage": 0.0361
+      },
+      "overall_raw": 0.0013,
+      "overall": 0.0,
+      "attempted": 81,
+      "valid": 0,
+      "parsed": 81,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 82,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 4
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s02",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0139,
+        "A3-grounding": 0.0139,
+        "A4-fidelity": 0.0139,
+        "A5-relations": 0.0139,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0462
+      },
+      "overall_raw": 0.0015,
+      "overall": 0.0,
+      "attempted": 72,
+      "valid": 0,
+      "parsed": 72,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 72,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s03",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s04",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.7692,
+        "A3-grounding": 0.1124,
+        "A4-fidelity": 0.7692,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.5917,
+        "A7-coverage": 0.387
+      },
+      "overall_raw": 0.2936,
+      "overall": 0.0,
+      "attempted": 26,
+      "valid": 0,
+      "parsed": 26,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 27,
+        "A3-grounding": 5,
+        "A4-fidelity": 0,
+        "A5-relations": 89
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s05",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0169,
+        "A3-grounding": 0.0169,
+        "A4-fidelity": 0.0169,
+        "A5-relations": 0.0006,
+        "A6-completeness": 0.0169,
+        "A7-coverage": 0.0342
+      },
+      "overall_raw": 0.0014,
+      "overall": 0.0,
+      "attempted": 59,
+      "valid": 0,
+      "parsed": 59,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 59,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 20
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s06",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.8889,
+        "A3-grounding": 0.0104,
+        "A4-fidelity": 0.0034,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.7654,
+        "A7-coverage": 0.2591
+      },
+      "overall_raw": 0.2067,
+      "overall": 0.0,
+      "attempted": 18,
+      "valid": 0,
+      "parsed": 18,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 38,
+        "A3-grounding": 8,
+        "A4-fidelity": 10,
+        "A5-relations": 68
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s07",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 41,
+      "valid": 0,
+      "parsed": 41,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 41,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s08",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.9545,
+        "A3-grounding": 0.6059,
+        "A4-fidelity": 0.9545,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.9112,
+        "A7-coverage": 0.3132
+      },
+      "overall_raw": 0.4502,
+      "overall": 0.0,
+      "attempted": 22,
+      "valid": 0,
+      "parsed": 22,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 50,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 162
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s09",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c01-s10",
+      "k": 0,
+      "chapter": "Chapter 一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.5,
+        "A3-grounding": 0.5,
+        "A4-fidelity": 0.5,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.125,
+        "A7-coverage": 0.0189
+      },
+      "overall_raw": 0.0215,
+      "overall": 0.0,
+      "attempted": 2,
+      "valid": 0,
+      "parsed": 2,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 2,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 2
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s01",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 9,
+      "valid": 0,
+      "parsed": 9,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 14,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 28
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s02",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s03",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s04",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.5455,
+        "A3-grounding": 0.0885,
+        "A4-fidelity": 0.5455,
+        "A5-relations": 0.0023,
+        "A6-completeness": 0.0992,
+        "A7-coverage": 0.0255
+      },
+      "overall_raw": 0.141,
+      "overall": 0.0,
+      "attempted": 11,
+      "valid": 0,
+      "parsed": 11,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 13,
+        "A3-grounding": 2,
+        "A4-fidelity": 0,
+        "A5-relations": 6
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s05",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s06",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.8068,
+        "A3-grounding": 0.131,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.8068,
+        "A6-completeness": 0.0275,
+        "A7-coverage": 0.1115
+      },
+      "overall_raw": 0.0288,
+      "overall": 0.0,
+      "attempted": 88,
+      "valid": 0,
+      "parsed": 88,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 234,
+        "A3-grounding": 16,
+        "A4-fidelity": 136,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c02-s07",
+      "k": 0,
+      "chapter": "Chapter 二",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.9444,
+        "A3-grounding": 0.7154,
+        "A4-fidelity": 0.9444,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.892,
+        "A7-coverage": 0.3644
+      },
+      "overall_raw": 0.4758,
+      "overall": 0.0,
+      "attempted": 36,
+      "valid": 0,
+      "parsed": 36,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 69,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 127
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c03-s01",
+      "k": 0,
+      "chapter": "Chapter 三",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.9143,
+        "A3-grounding": 0.5163,
+        "A4-fidelity": 0.9143,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.8359,
+        "A7-coverage": 0.433
+      },
+      "overall_raw": 0.0435,
+      "overall": 0.0,
+      "attempted": 70,
+      "valid": 0,
+      "parsed": 70,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 128,
+        "A3-grounding": 4,
+        "A4-fidelity": 0,
+        "A5-relations": 358
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c03-s02",
+      "k": 0,
+      "chapter": "Chapter 三",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c03-s03",
+      "k": 0,
+      "chapter": "Chapter 三",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 1.0,
+        "A3-grounding": 1.0,
+        "A4-fidelity": 1.0,
+        "A5-relations": 1.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.06,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c03-s04",
+      "k": 0,
+      "chapter": "Chapter 三",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.7714,
+        "A3-grounding": 0.1849,
+        "A4-fidelity": 0.7714,
+        "A5-relations": 0.246,
+        "A6-completeness": 0.5951,
+        "A7-coverage": 0.7727
+      },
+      "overall_raw": 0.4159,
+      "overall": 0.0,
+      "attempted": 35,
+      "valid": 0,
+      "parsed": 35,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 43,
+        "A3-grounding": 5,
+        "A4-fidelity": 0,
+        "A5-relations": 4
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s01",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0588,
+        "A3-grounding": 0.0327,
+        "A4-fidelity": 0.0588,
+        "A5-relations": 0.0056,
+        "A6-completeness": 0.0294,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0224,
+      "overall": 0.0,
+      "attempted": 17,
+      "valid": 0,
+      "parsed": 17,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 17,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 4
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s02",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0119,
+        "A3-grounding": 0.0106,
+        "A4-fidelity": 0.0119,
+        "A5-relations": 0.0058,
+        "A6-completeness": 0.0119,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0007,
+      "overall": 0.0,
+      "attempted": 84,
+      "valid": 0,
+      "parsed": 84,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 84,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 6
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s03",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s04",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s05",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s06",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s07",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 10,
+      "valid": 0,
+      "parsed": 10,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 12,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s08",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0013,
+        "A1-segment-type": 0.6,
+        "A3-grounding": 0.3081,
+        "A4-fidelity": 0.1582,
+        "A5-relations": 0.0417,
+        "A6-completeness": 0.28,
+        "A7-coverage": 0.1473
+      },
+      "overall_raw": 0.196,
+      "overall": 0.0,
+      "attempted": 15,
+      "valid": 6,
+      "parsed": 15,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 10,
+        "A3-grounding": 1,
+        "A4-fidelity": 2,
+        "A5-relations": 4
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s09",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s10",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c04-s11",
+      "k": 0,
+      "chapter": "Chapter 四",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s01",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0227,
+        "A3-grounding": 0.0227,
+        "A4-fidelity": 0.0227,
+        "A5-relations": 0.0058,
+        "A6-completeness": 0.0227,
+        "A7-coverage": 0.035
+      },
+      "overall_raw": 0.0178,
+      "overall": 0.0,
+      "attempted": 44,
+      "valid": 0,
+      "parsed": 44,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 44,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 6
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s02",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.942,
+        "A3-grounding": 0.6099,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.1913,
+        "A6-completeness": 0.6144,
+        "A7-coverage": 0.7598
+      },
+      "overall_raw": 0.043,
+      "overall": 0.0,
+      "attempted": 69,
+      "valid": 0,
+      "parsed": 69,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 109,
+        "A3-grounding": 3,
+        "A4-fidelity": 180,
+        "A5-relations": 11
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s03",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0109,
+        "A3-grounding": 0.0109,
+        "A4-fidelity": 0.0109,
+        "A5-relations": 0.0046,
+        "A6-completeness": 0.0109,
+        "A7-coverage": 0.0149
+      },
+      "overall_raw": 0.0009,
+      "overall": 0.0,
+      "attempted": 92,
+      "valid": 0,
+      "parsed": 92,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 92,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 8
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s04",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s05",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0635,
+        "A3-grounding": 0.0635,
+        "A4-fidelity": 0.0542,
+        "A5-relations": 0.0095,
+        "A6-completeness": 0.004,
+        "A7-coverage": 0.0515
+      },
+      "overall_raw": 0.0034,
+      "overall": 0.0,
+      "attempted": 63,
+      "valid": 0,
+      "parsed": 63,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 63,
+        "A3-grounding": 0,
+        "A4-fidelity": 1,
+        "A5-relations": 12
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s06",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 14,
+      "valid": 0,
+      "parsed": 14,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 14,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s07",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0002,
+        "A1-segment-type": 0.125,
+        "A3-grounding": 0.125,
+        "A4-fidelity": 0.125,
+        "A5-relations": 0.0008,
+        "A6-completeness": 0.0156,
+        "A7-coverage": 0.0299
+      },
+      "overall_raw": 0.0562,
+      "overall": 0.0,
+      "attempted": 8,
+      "valid": 0,
+      "parsed": 8,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 7,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 4
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s08",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s09",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.4516,
+        "A3-grounding": 0.2369,
+        "A4-fidelity": 0.0001,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.204,
+        "A7-coverage": 0.1849
+      },
+      "overall_raw": 0.1407,
+      "overall": 0.0,
+      "attempted": 31,
+      "valid": 0,
+      "parsed": 31,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 53,
+        "A3-grounding": 2,
+        "A4-fidelity": 27,
+        "A5-relations": 30
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s10",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c05-s11",
+      "k": 0,
+      "chapter": "Chapter 五",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0769,
+        "A3-grounding": 0.0769,
+        "A4-fidelity": 0.0769,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0769,
+        "A7-coverage": 0.1358
+      },
+      "overall_raw": 0.0588,
+      "overall": 0.0,
+      "attempted": 13,
+      "valid": 0,
+      "parsed": 13,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 14,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 11
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c06-s01",
+      "k": 0,
+      "chapter": "Chapter 六",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.2484,
+        "A3-grounding": 0.1525,
+        "A4-fidelity": 0.3171,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.1005,
+        "A7-coverage": 0.5302
+      },
+      "overall_raw": 0.0177,
+      "overall": 0.0,
+      "attempted": 41,
+      "valid": 0,
+      "parsed": 41,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 1,
+        "A2-schema": 41,
+        "A3-grounding": 3,
+        "A4-fidelity": 0,
+        "A5-relations": 56
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c06-s02",
+      "k": 0,
+      "chapter": "Chapter 六",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c06-s03",
+      "k": 0,
+      "chapter": "Chapter 六",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s01",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 1.0,
+        "A3-grounding": 0.0574,
+        "A4-fidelity": 1.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.75,
+        "A7-coverage": 0.5496
+      },
+      "overall_raw": 0.3689,
+      "overall": 0.0,
+      "attempted": 14,
+      "valid": 0,
+      "parsed": 14,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 32,
+        "A3-grounding": 4,
+        "A4-fidelity": 0,
+        "A5-relations": 22
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s02",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.5,
+        "A3-grounding": 0.5,
+        "A4-fidelity": 0.5,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.5,
+        "A7-coverage": 0.0461
+      },
+      "overall_raw": 0.0257,
+      "overall": 0.0,
+      "attempted": 2,
+      "valid": 0,
+      "parsed": 2,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 3,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 9
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s03",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s04",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s05",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s06",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c07-s07",
+      "k": 0,
+      "chapter": "Chapter 七",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.9286,
+        "A3-grounding": 0.9286,
+        "A4-fidelity": 0.9286,
+        "A5-relations": 0.9286,
+        "A6-completeness": 0.8622,
+        "A7-coverage": 0.2142
+      },
+      "overall_raw": 0.0675,
+      "overall": 0.0,
+      "attempted": 56,
+      "valid": 16,
+      "parsed": 56,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 72,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c08-s01",
+      "k": 0,
+      "chapter": "Chapter 八",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0625,
+        "A3-grounding": 0.0335,
+        "A4-fidelity": 0.0625,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0625,
+        "A7-coverage": 0.0509
+      },
+      "overall_raw": 0.0331,
+      "overall": 0.0,
+      "attempted": 16,
+      "valid": 0,
+      "parsed": 16,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 17,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 19
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c08-s02",
+      "k": 0,
+      "chapter": "Chapter 八",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0001,
+        "A1-segment-type": 0.0714,
+        "A3-grounding": 0.0714,
+        "A4-fidelity": 0.0714,
+        "A5-relations": 0.0171,
+        "A6-completeness": 0.0714,
+        "A7-coverage": 0.0522
+      },
+      "overall_raw": 0.047,
+      "overall": 0.0,
+      "attempted": 14,
+      "valid": 0,
+      "parsed": 14,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 13,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 2
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c08-s03",
+      "k": 0,
+      "chapter": "Chapter 八",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 12,
+      "valid": 0,
+      "parsed": 12,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 12,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s01",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0001,
+        "A1-segment-type": 0.0455,
+        "A3-grounding": 0.0289,
+        "A4-fidelity": 0.0455,
+        "A5-relations": 0.003,
+        "A6-completeness": 0.0455,
+        "A7-coverage": 0.0395
+      },
+      "overall_raw": 0.0259,
+      "overall": 0.0,
+      "attempted": 22,
+      "valid": 0,
+      "parsed": 22,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 21,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 6
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s02",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0001,
+        "A1-segment-type": 0.0476,
+        "A3-grounding": 0.0476,
+        "A4-fidelity": 0.0476,
+        "A5-relations": 0.0184,
+        "A6-completeness": 0.0476,
+        "A7-coverage": 0.0358
+      },
+      "overall_raw": 0.0329,
+      "overall": 0.0,
+      "attempted": 21,
+      "valid": 0,
+      "parsed": 21,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 20,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 2
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s03",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s04",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s05",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.2691,
+        "A3-grounding": 0.8933,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0416,
+        "A6-completeness": 0.1727,
+        "A7-coverage": 0.5325
+      },
+      "overall_raw": 0.0311,
+      "overall": 0.0,
+      "attempted": 75,
+      "valid": 2,
+      "parsed": 75,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 9,
+        "A2-schema": 221,
+        "A3-grounding": 0,
+        "A4-fidelity": 89,
+        "A5-relations": 23
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s06",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c09-s07",
+      "k": 0,
+      "chapter": "Chapter 九",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0526,
+        "A3-grounding": 0.0526,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0526,
+        "A6-completeness": 0.0526,
+        "A7-coverage": 0.0985
+      },
+      "overall_raw": 0.0463,
+      "overall": 0.0,
+      "attempted": 19,
+      "valid": 0,
+      "parsed": 19,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 24,
+        "A3-grounding": 0,
+        "A4-fidelity": 42,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s01",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0196,
+        "A3-grounding": 0.0109,
+        "A4-fidelity": 0.0196,
+        "A5-relations": 0.0004,
+        "A6-completeness": 0.0196,
+        "A7-coverage": 0.0832
+      },
+      "overall_raw": 0.0021,
+      "overall": 0.0,
+      "attempted": 51,
+      "valid": 0,
+      "parsed": 51,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 51,
+        "A3-grounding": 3,
+        "A4-fidelity": 0,
+        "A5-relations": 20
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s02",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.95,
+        "A3-grounding": 0.8384,
+        "A4-fidelity": 0.95,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.9025,
+        "A7-coverage": 0.4605
+      },
+      "overall_raw": 0.0517,
+      "overall": 0.0,
+      "attempted": 80,
+      "valid": 0,
+      "parsed": 80,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 154,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 230
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s03",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.985,
+        "A3-grounding": 0.0001,
+        "A4-fidelity": 0.985,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.9664,
+        "A7-coverage": 0.0716
+      },
+      "overall_raw": 0.0304,
+      "overall": 0.0,
+      "attempted": 133,
+      "valid": 0,
+      "parsed": 133,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 247,
+        "A3-grounding": 126,
+        "A4-fidelity": 0,
+        "A5-relations": 188
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s04",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s05",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s06",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s07",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c10-s08",
+      "k": 0,
+      "chapter": "Chapter 十",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s01",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 45,
+      "valid": 0,
+      "parsed": 45,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 114,
+        "A3-grounding": 4,
+        "A4-fidelity": 24,
+        "A5-relations": 51
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s02",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 1.0,
+        "A3-grounding": 1.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 1.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0288
+      },
+      "overall_raw": 0.5043,
+      "overall": 0.0,
+      "attempted": 3,
+      "valid": 0,
+      "parsed": 3,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 22,
+        "A3-grounding": 0,
+        "A4-fidelity": 14,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s03",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.7333,
+        "A3-grounding": 0.1933,
+        "A4-fidelity": 0.0018,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.5378,
+        "A7-coverage": 0.0801
+      },
+      "overall_raw": 0.178,
+      "overall": 0.0,
+      "attempted": 15,
+      "valid": 0,
+      "parsed": 15,
+      "truncated": false,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 17,
+        "A3-grounding": 2,
+        "A4-fidelity": 9,
+        "A5-relations": 68
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s04",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s05",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0789,
+        "A3-grounding": 0.0607,
+        "A4-fidelity": 0.0789,
+        "A5-relations": 0.0007,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0785
+      },
+      "overall_raw": 0.004,
+      "overall": 0.0,
+      "attempted": 38,
+      "valid": 0,
+      "parsed": 38,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 44,
+        "A3-grounding": 1,
+        "A4-fidelity": 0,
+        "A5-relations": 18
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s06",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    },
+    {
+      "split": "test",
+      "book": "mech_shu",
+      "section": "c11-s07",
+      "k": 0,
+      "chapter": "Chapter 十一",
+      "ok": true,
+      "caps": {
+        "A2-schema": 0.0,
+        "A1-segment-type": 0.0,
+        "A3-grounding": 0.0,
+        "A4-fidelity": 0.0,
+        "A5-relations": 0.0,
+        "A6-completeness": 0.0,
+        "A7-coverage": 0.0
+      },
+      "overall_raw": 0.0,
+      "overall": 0.0,
+      "attempted": 1,
+      "valid": 0,
+      "parsed": 1,
+      "truncated": true,
+      "errors": {
+        "A1-segment-type": 0,
+        "A2-schema": 1,
+        "A3-grounding": 0,
+        "A4-fidelity": 0,
+        "A5-relations": 0
+      }
+    }
+  ]
+}

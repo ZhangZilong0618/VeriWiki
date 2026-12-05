@@ -1,0 +1,728 @@
+{
+ "closed": {
+  "mech": {
+   "acc": 0.2969,
+   "n": 79,
+   "diff": -0.3533,
+   "ci": [
+    -0.4304,
+    -0.2747
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.6677,
+   "n": 233,
+   "diff": -0.0446,
+   "ci": [
+    -0.0853,
+    -0.0035
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.9383,
+   "n": 162,
+   "diff": 0.1111,
+   "ci": [
+    0.0617,
+    0.1667
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.5738,
+   "n": 312,
+   "diff": -0.1228,
+   "ci": [
+    -0.1633,
+    -0.084
+   ],
+   "noninferior": false
+  }
+ },
+ "raw": {
+  "mech": {
+   "acc": 0.6502,
+   "n": 79,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "noninferior": true
+  },
+  "phys": {
+   "acc": 0.7123,
+   "n": 233,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "noninferior": true
+  },
+  "mse": {
+   "acc": 0.8272,
+   "n": 162,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.6966,
+   "n": 312,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "noninferior": true
+  }
+ },
+ "lightrag-mix-deepseek": {
+  "mech": {
+   "acc": 0.6437,
+   "n": 79,
+   "diff": -0.0065,
+   "ci": [
+    -0.0778,
+    0.0692
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7351,
+   "n": 233,
+   "diff": 0.0227,
+   "ci": [
+    -0.0091,
+    0.0544
+   ],
+   "noninferior": true
+  },
+  "mse": {
+   "acc": 0.7593,
+   "n": 162,
+   "diff": -0.0679,
+   "ci": [
+    -0.1235,
+    -0.0185
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.7119,
+   "n": 312,
+   "diff": 0.0153,
+   "ci": [
+    -0.0148,
+    0.0461
+   ],
+   "noninferior": true
+  }
+ },
+ "lightrag-kg-deepseek": {
+  "mech": {
+   "acc": 0.5819,
+   "n": 79,
+   "diff": -0.0683,
+   "ci": [
+    -0.1433,
+    0.0087
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7198,
+   "n": 233,
+   "diff": 0.0074,
+   "ci": [
+    -0.0278,
+    0.0428
+   ],
+   "noninferior": true
+  },
+  "mse": {
+   "acc": 0.7778,
+   "n": 162,
+   "diff": -0.0494,
+   "ci": [
+    -0.0988,
+    0.0
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.6848,
+   "n": 312,
+   "diff": -0.0117,
+   "ci": [
+    -0.0448,
+    0.0219
+   ],
+   "noninferior": false
+  }
+ },
+ "msgraphrag-local-deepseek": {
+  "mech": {
+   "acc": 0.6563,
+   "n": 79,
+   "diff": 0.0061,
+   "ci": [
+    -0.0535,
+    0.0715
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.721,
+   "n": 233,
+   "diff": 0.0087,
+   "ci": [
+    -0.0177,
+    0.0352
+   ],
+   "noninferior": true
+  },
+  "mse": {
+   "acc": 0.7901,
+   "n": 162,
+   "diff": -0.037,
+   "ci": [
+    -0.0864,
+    0.0123
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.7046,
+   "n": 312,
+   "diff": 0.008,
+   "ci": [
+    -0.0166,
+    0.0334
+   ],
+   "noninferior": true
+  }
+ },
+ "msgraphrag-kg-deepseek": {
+  "mech": {
+   "acc": 0.574,
+   "n": 79,
+   "diff": -0.0762,
+   "ci": [
+    -0.1529,
+    0.0009
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7075,
+   "n": 233,
+   "diff": -0.0048,
+   "ci": [
+    -0.0394,
+    0.0295
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.7778,
+   "n": 162,
+   "diff": -0.0494,
+   "ci": [
+    -0.0988,
+    0.0
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.6737,
+   "n": 312,
+   "diff": -0.0229,
+   "ci": [
+    -0.0563,
+    0.0094
+   ],
+   "noninferior": false
+  }
+ },
+ "lightrag-mix-qwen8b": {
+  "mech": {
+   "acc": 0.5693,
+   "n": 79,
+   "diff": -0.0809,
+   "ci": [
+    -0.1563,
+    -0.0034
+   ],
+   "noninferior": false
+  }
+ },
+ "notes": {
+  "mech": {
+   "acc": 0.6784,
+   "n": 79,
+   "diff": 0.0283,
+   "ci": [
+    -0.0216,
+    0.0834
+   ],
+   "noninferior": true
+  },
+  "phys": {
+   "acc": 0.7232,
+   "n": 233,
+   "diff": 0.0109,
+   "ci": [
+    -0.0192,
+    0.0416
+   ],
+   "noninferior": true
+  },
+  "mse": {
+   "acc": 0.8333,
+   "n": 162,
+   "diff": 0.0062,
+   "ci": [
+    -0.0309,
+    0.0432
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.7119,
+   "n": 312,
+   "diff": 0.0153,
+   "ci": [
+    -0.0105,
+    0.0417
+   ],
+   "noninferior": true
+  }
+ },
+ "wiki-teacher": {
+  "mech": {
+   "acc": 0.6638,
+   "n": 79,
+   "diff": 0.0136,
+   "ci": [
+    -0.0503,
+    0.0814
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7142,
+   "n": 233,
+   "diff": 0.0018,
+   "ci": [
+    -0.0342,
+    0.0384
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8333,
+   "n": 162,
+   "diff": 0.0062,
+   "ci": [
+    -0.0432,
+    0.0556
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.7014,
+   "n": 312,
+   "diff": 0.0048,
+   "ci": [
+    -0.0264,
+    0.0362
+   ],
+   "noninferior": true
+  }
+ },
+ "wiki-deepseek_v2": {
+  "mech": {
+   "acc": 0.6628,
+   "n": 79,
+   "diff": 0.0126,
+   "ci": [
+    -0.0535,
+    0.0827
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7014,
+   "n": 233,
+   "diff": -0.0109,
+   "ci": [
+    -0.0489,
+    0.0278
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8333,
+   "n": 162,
+   "diff": 0.0062,
+   "ci": [
+    -0.037,
+    0.0494
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.6916,
+   "n": 312,
+   "diff": -0.005,
+   "ci": [
+    -0.038,
+    0.0274
+   ],
+   "noninferior": false
+  }
+ },
+ "wikig-teacher": {
+  "mech": {
+   "acc": 0.6444,
+   "n": 79,
+   "diff": -0.0058,
+   "ci": [
+    -0.0726,
+    0.0656
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.6997,
+   "n": 233,
+   "diff": -0.0126,
+   "ci": [
+    -0.0485,
+    0.0242
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8519,
+   "n": 162,
+   "diff": 0.0247,
+   "ci": [
+    -0.0185,
+    0.0679
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.6857,
+   "n": 312,
+   "diff": -0.0109,
+   "ci": [
+    -0.0433,
+    0.0216
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-teacher_r0": {
+  "mech": {
+   "acc": 0.5966,
+   "n": 79,
+   "diff": -0.0535,
+   "ci": [
+    -0.1327,
+    0.0246
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7169,
+   "n": 233,
+   "diff": 0.0046,
+   "ci": [
+    -0.0287,
+    0.0381
+   ],
+   "noninferior": true
+  },
+  "mse": {
+   "acc": 0.8457,
+   "n": 162,
+   "diff": 0.0185,
+   "ci": [
+    -0.0247,
+    0.0679
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.6865,
+   "n": 312,
+   "diff": -0.0101,
+   "ci": [
+    -0.0432,
+    0.0227
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-teacher32": {
+  "mech": {
+   "acc": 0.5598,
+   "n": 79,
+   "diff": -0.0904,
+   "ci": [
+    -0.162,
+    -0.0175
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.712,
+   "n": 233,
+   "diff": -0.0004,
+   "ci": [
+    -0.034,
+    0.0328
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8765,
+   "n": 162,
+   "diff": 0.0494,
+   "ci": [
+    0.0,
+    0.0988
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.6734,
+   "n": 312,
+   "diff": -0.0232,
+   "ci": [
+    -0.0547,
+    0.009
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-sft_v2": {
+  "mech": {
+   "acc": 0.6161,
+   "n": 79,
+   "diff": -0.0341,
+   "ci": [
+    -0.098,
+    0.0349
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.6887,
+   "n": 233,
+   "diff": -0.0236,
+   "ci": [
+    -0.0646,
+    0.0167
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8333,
+   "n": 162,
+   "diff": 0.0062,
+   "ci": [
+    -0.037,
+    0.0494
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.6704,
+   "n": 312,
+   "diff": -0.0262,
+   "ci": [
+    -0.0597,
+    0.0081
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-v2.2-global2": {
+  "mech": {
+   "acc": 0.6137,
+   "n": 79,
+   "diff": -0.0365,
+   "ci": [
+    -0.1028,
+    0.0265
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.6839,
+   "n": 233,
+   "diff": -0.0285,
+   "ci": [
+    -0.0655,
+    0.0082
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8457,
+   "n": 162,
+   "diff": 0.0185,
+   "ci": [
+    -0.0309,
+    0.0679
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.6661,
+   "n": 312,
+   "diff": -0.0305,
+   "ci": [
+    -0.0629,
+    0.0018
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-v2.2-fixed-ckpt160": {
+  "mech": {
+   "acc": 0.58,
+   "n": 79,
+   "diff": -0.0701,
+   "ci": [
+    -0.1473,
+    0.0059
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.6938,
+   "n": 233,
+   "diff": -0.0185,
+   "ci": [
+    -0.0529,
+    0.0158
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8704,
+   "n": 162,
+   "diff": 0.0432,
+   "ci": [
+    0.0,
+    0.0864
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.665,
+   "n": 312,
+   "diff": -0.0316,
+   "ci": [
+    -0.0645,
+    0.0017
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-v2.2-dyn-ckpt160": {
+  "mech": {
+   "acc": 0.6091,
+   "n": 79,
+   "diff": -0.041,
+   "ci": [
+    -0.1079,
+    0.027
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7142,
+   "n": 233,
+   "diff": 0.0019,
+   "ci": [
+    -0.0346,
+    0.0387
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.8519,
+   "n": 162,
+   "diff": 0.0247,
+   "ci": [
+    -0.0309,
+    0.0802
+   ],
+   "noninferior": false
+  },
+  "mech+phys": {
+   "acc": 0.6876,
+   "n": 312,
+   "diff": -0.009,
+   "ci": [
+    -0.0415,
+    0.0231
+   ],
+   "noninferior": false
+  }
+ },
+ "wiki-v2.2-dyn-final": {
+  "mech": {
+   "acc": 0.6329,
+   "n": 79,
+   "diff": -0.0173,
+   "ci": [
+    -0.0775,
+    0.0429
+   ],
+   "noninferior": false
+  },
+  "phys": {
+   "acc": 0.7042,
+   "n": 233,
+   "diff": -0.0081,
+   "ci": [
+    -0.0436,
+    0.0273
+   ],
+   "noninferior": false
+  },
+  "mse": {
+   "acc": 0.858,
+   "n": 162,
+   "diff": 0.0309,
+   "ci": [
+    -0.0123,
+    0.0802
+   ],
+   "noninferior": true
+  },
+  "mech+phys": {
+   "acc": 0.6862,
+   "n": 312,
+   "diff": -0.0104,
+   "ci": [
+    -0.0409,
+    0.0199
+   ],
+   "noninferior": false
+  }
+ }
+}

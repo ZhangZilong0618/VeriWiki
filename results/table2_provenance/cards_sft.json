@@ -1,0 +1,933 @@
+{
+  "summary": {
+    "store": "cards:runs/wiki_v2/sft_v2",
+    "items": 2533,
+    "by_kind": {
+      "Concept": 137,
+      "Fact": 1184,
+      "Formula": 250,
+      "MaterialConcept": 38,
+      "Misconception": 17,
+      "Principle": 564,
+      "Procedure": 45,
+      "ProcessConcept": 138,
+      "Quantity": 150,
+      "WorkedExample": 10
+    },
+    "provenance_share": 1.0,
+    "evidence_chars_median": 59,
+    "quote_check_rate": 0.9401,
+    "quotes": 3124,
+    "numbers": 2919,
+    "number_trace_rate": 0.9349,
+    "judge_n": 150,
+    "judge_support": {
+      "glm-5.3": 0.8923,
+      "kimi-k3": 0.88
+    },
+    "judge_both_support": 0.8692,
+    "judge_agreement": 0.9308
+  },
+  "sample_votes": [
+    {
+      "kind": "Concept",
+      "id_hash": "37804326",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "39580586",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "27939392",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "14369075",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "87311233",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "5871530",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "83068427",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "81477682",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "1242662",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "73604235",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "65219985",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "11983443",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "74863478",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "82250018",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "13799617",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "77807810",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "52867264",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "20159870",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "29455502",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "61359042",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "91993706",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "67261434",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "20295244",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "58313943",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "45036947",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "84415462",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "42866643",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "599099",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "6165594",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "8346574",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "38812061",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "15241280",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Procedure",
+      "id_hash": "80005948",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "9229765",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "36619432",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "3259239",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "51501168",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "97806868",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "57908548",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "65128441",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "82694805",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "38537352",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "27167328",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "38508945",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "54890578",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "7536489",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "82584565",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "32832420",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "28117914",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "42481849",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "30670085",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "12367122",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "68211403",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "19770086",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "32789519",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "10315711",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "81791708",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "20679397",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "MaterialConcept",
+      "id_hash": "29354177",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "39046668",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "60171690",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "83444120",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "30014191",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "49481044",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "26489739",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "7540065",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "82725029",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "37725790",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "60938454",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "43781965",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "5548259",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "86645686",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "58478849",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "20176081",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "64777469",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "19189200",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "20412363",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "97245888",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "44719906",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "71434674",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "13219850",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "97953129",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "57409310",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "92646120",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "72155109",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "52740792",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "24098654",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "75663792",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "69984932",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "29011193",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "37429826",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "90537351",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "8068297",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "35345082",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "86582225",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "91941681",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "94836069",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "42534565",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "79252296",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "96445644",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "1049652",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "87683610",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "88505078",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "19903861",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "38624305",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "34934306",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "49185489",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "43206242",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "39036215",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "93969138",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "5901516",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "1442527",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "94138470",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "8299029",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "51554539",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "43864001",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "32942779",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "1523467",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "25975782",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "67871488",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "25542157",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "70748261",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "3577816",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "69768211",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "27081729",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "90559770",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Formula",
+      "id_hash": "34441898",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "52583043",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "32977274",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "87567599",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "86825705",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "75661350",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "1406950",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "68658136",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "96369767",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "91980836",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "98011876",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "11711986",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Procedure",
+      "id_hash": "24100037",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "90082059",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "52890869",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "62463011",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Principle",
+      "id_hash": "20339348",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "46527987",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Concept",
+      "id_hash": "77305398",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Quantity",
+      "id_hash": "41496160",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "44768847",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Fact",
+      "id_hash": "56191385",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "Procedure",
+      "id_hash": "72379198",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "ProcessConcept",
+      "id_hash": "10731283",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    }
+  ]
+}

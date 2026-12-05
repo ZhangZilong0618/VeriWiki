@@ -1,0 +1,116 @@
+{
+  "description": "Automated error auditing on the frozen dev benchmark (Table 4 of the paper). n = 598 units total = 299 VeriWiki units [149 error-injected across 5 mutation classes + 150 untouched controls] + 299 parallel free-form note units [149 error-injected + 150 untouched controls]. External judge: kimi-k3.",
+  "benchmark": {
+    "total_units": 598,
+    "veriwiki_units": {
+      "total": 299,
+      "error_injected": 149,
+      "untouched_controls": 150,
+      "mutation_classes": {
+        "number": 29,
+        "direction": 30,
+        "unit": 30,
+        "citation": 30,
+        "distortion": 30
+      }
+    },
+    "free_form_note_units": {
+      "total": 299,
+      "error_injected": 149,
+      "untouched_controls": 150
+    }
+  },
+  "conditions": [
+    {
+      "condition": "Deterministic ontology rules alone",
+      "rules_included": "yes (only)",
+      "prompt_mode": "none",
+      "injected_errors_flagged": 32,
+      "injected_errors_total": 149,
+      "recall": 0.215,
+      "untouched_controls_flagged": 0,
+      "untouched_controls_total": 150,
+      "false_positive_rate": 0.0,
+      "mean_evidence_chars": 0,
+      "llm_calls": 0
+    },
+    {
+      "condition": "VeriWiki native quote",
+      "rules_included": "no",
+      "prompt_mode": "original (binary)",
+      "injected_errors_flagged": 125,
+      "injected_errors_total": 149,
+      "recall": 0.839,
+      "untouched_controls_flagged": 53,
+      "untouched_controls_total": 150,
+      "false_positive_rate": 0.353,
+      "mean_evidence_chars": 80
+    },
+    {
+      "condition": "VeriWiki native quote",
+      "rules_included": "yes",
+      "prompt_mode": "original (binary)",
+      "injected_errors_flagged": 142,
+      "injected_errors_total": 149,
+      "recall": 0.953,
+      "untouched_controls_flagged": 53,
+      "untouched_controls_total": 150,
+      "false_positive_rate": 0.353,
+      "mean_evidence_chars": 80
+    },
+    {
+      "condition": "VeriWiki native quote",
+      "rules_included": "no",
+      "prompt_mode": "revised (strict / broad)",
+      "recall_strict": 0.436,
+      "recall_broad": 0.852,
+      "false_positive_rate_strict": 0.007,
+      "false_positive_rate_broad": 0.513,
+      "mean_evidence_chars": 80
+    },
+    {
+      "condition": "VeriWiki cited pages",
+      "rules_included": "yes",
+      "prompt_mode": "original (binary)",
+      "injected_errors_flagged": 144,
+      "injected_errors_total": 149,
+      "recall": 0.966,
+      "untouched_controls_flagged": 15,
+      "untouched_controls_total": 150,
+      "false_positive_rate": 0.100,
+      "mean_evidence_chars": 2647
+    },
+    {
+      "condition": "VeriWiki cited pages",
+      "rules_included": "no",
+      "prompt_mode": "revised (strict / broad)",
+      "recall_strict": 0.644,
+      "recall_broad": 0.819,
+      "false_positive_rate_strict": 0.007,
+      "false_positive_rate_broad": 0.120,
+      "mean_evidence_chars": 2647
+    },
+    {
+      "condition": "Free-form notes",
+      "rules_included": "no",
+      "prompt_mode": "original (binary)",
+      "injected_errors_flagged": 142,
+      "injected_errors_total": 149,
+      "recall": 0.953,
+      "untouched_controls_flagged": 2,
+      "untouched_controls_total": 150,
+      "false_positive_rate": 0.013,
+      "mean_evidence_chars": 2685
+    },
+    {
+      "condition": "Free-form notes",
+      "rules_included": "no",
+      "prompt_mode": "revised (strict / broad)",
+      "recall_strict": 0.584,
+      "recall_broad": 0.799,
+      "false_positive_rate_strict": 0.0,
+      "false_positive_rate_broad": 0.007,
+      "mean_evidence_chars": 2685
+    }
+  ]
+}

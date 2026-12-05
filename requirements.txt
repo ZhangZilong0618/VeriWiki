@@ -1,0 +1,40 @@
+# =============================================================================
+# VeriWiki — core dependencies
+# Install:  pip install -r requirements.txt
+# =============================================================================
+
+# --- Deterministic verification engine (the seven-capability scorer) ---------
+rdflib>=7.0.0            # OWL ontology + SHACL shapes (ek-core-v3.0.ttl, ek-shapes.ttl)
+pyshacl>=0.25.0          # SHACL validation
+rapidfuzz>=3.6.0         # verbatim quote grounding (fuzz.partial_ratio >= 90)
+Pint>=0.23               # physical-unit dimensionality checking
+PyYAML>=6.0              # knowledge-unit frontmatter parsing
+
+# --- Model / training --------------------------------------------------------
+torch>=2.4.0
+transformers>=4.51.0
+peft>=0.13.0             # LoRA adapters
+trl>=0.14.0              # GRPOTrainer + vLLM rollout server
+datasets>=3.0.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+sentence-transformers>=3.0.0   # Qwen3-Embedding-0.6B dense retrieval
+
+# --- Data / analysis ---------------------------------------------------------
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+networkx>=3.3            # LightRAG / GraphRAG graph handling
+openpyxl>=3.1.0          # blind-evaluation workbook I/O
+
+# --- Optional: OCR pipeline (only needed to rebuild the corpus) --------------
+# pymupdf>=1.24.0
+# paddleocr>=2.8.0
+
+# --- Optional: GraphRAG baselines -------------------------------------------
+# lightrag-hku>=1.5.7
+# graphrag>=1.0.0        # Microsoft GraphRAG
+
+# --- Optional: figure reproduction ------------------------------------------
+# matplotlib>=3.9.0
+# python-pptx>=1.0.0

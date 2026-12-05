@@ -1,0 +1,925 @@
+{
+  "summary": {
+    "store": "lightrag:runs/graphrag/lightrag_deepseek",
+    "items": 8861,
+    "by_kind": {
+      "entity": 3406,
+      "relation": 5455
+    },
+    "provenance_share": 1.0,
+    "evidence_chars_median": 1535,
+    "quote_check_rate": null,
+    "quotes": 0,
+    "numbers": 4189,
+    "number_trace_rate": 1.0,
+    "judge_n": 150,
+    "judge_support": {
+      "glm-5.3": 0.9643,
+      "kimi-k3": 0.8267
+    },
+    "judge_both_support": 0.8304,
+    "judge_agreement": 0.8482
+  },
+  "sample_votes": [
+    {
+      "kind": "relation",
+      "id_hash": "91956375",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "60570238",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "16403770",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "entity",
+      "id_hash": "77623693",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "40894480",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "94475241",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "43214924",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "38037456",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "59097264",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "43625835",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "25171166",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "61378689",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "85003347",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "38513663",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "84263379",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "82810284",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "66012847",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "19064040",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "48270973",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "57116258",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "43458203",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "35510204",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "57720995",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "24800630",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "18793096",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "16464846",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "85663650",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "4631210",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "45754612",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "53321136",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "67632313",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "7748383",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "45950893",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "11458232",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "23254384",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "45723699",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "42556700",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "58006032",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "18004498",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "72220557",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "11768072",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "75662947",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "36219476",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "24733470",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "entity",
+      "id_hash": "99318729",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "26281173",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "40744947",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "10806794",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "85969679",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "80165510",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "95416307",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "58534269",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "42387621",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "1636641",
+      "glm-5.3": 0,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "60310433",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "44714347",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "93560803",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "39218676",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "6842583",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "63540121",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "62506350",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "99765947",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "87506657",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "95620271",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "23761052",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "26111191",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "4661013",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "26408326",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "56251531",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "53622484",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "53928179",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "14290968",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "11469867",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "35936094",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "43521556",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "49790792",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "79091064",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "12920688",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "81834519",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "91790868",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "62563164",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "9882383",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "84362485",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "53246122",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "36891462",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "5223092",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "35362141",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "entity",
+      "id_hash": "11967967",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "95173278",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "84878990",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "16512344",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "5911179",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "84439535",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "66219550",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "33961716",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "56628762",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "15698506",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "71296556",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "entity",
+      "id_hash": "81249499",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "10347148",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "42258665",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "56036081",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "64408387",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "34297277",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "242588",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "278993",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "86925677",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "80560502",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "4398156",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "84891638",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "81673321",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "97930904",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "entity",
+      "id_hash": "93139486",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "85692820",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "44693863",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "14933947",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "81872695",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "67155616",
+      "glm-5.3": null,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "99954112",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "26219577",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "56671675",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "45881193",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "entity",
+      "id_hash": "16412907",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "76704263",
+      "glm-5.3": 1,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "96790733",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "34763211",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "89849516",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "81776803",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "73444179",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "53907773",
+      "glm-5.3": 0,
+      "kimi-k3": 0
+    },
+    {
+      "kind": "relation",
+      "id_hash": "89700016",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "60362575",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "21107497",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "42116058",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "56698869",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "86527856",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "18422180",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "8572628",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "17240580",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "27133855",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "94380595",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "60806539",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "37856432",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "5716563",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "39719581",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "92441003",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "92049057",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "87341873",
+      "glm-5.3": null,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "relation",
+      "id_hash": "92771051",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    },
+    {
+      "kind": "entity",
+      "id_hash": "97907501",
+      "glm-5.3": 1,
+      "kimi-k3": 1
+    }
+  ]
+}

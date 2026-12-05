@@ -1,0 +1,268 @@
+[
+ {
+  "mutation": "删除出处",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C3-source"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "引文改成编造的句子",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P1-grounding"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "引文页码写错",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P1-grounding"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "概念缺定义",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-concept"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "公式缺变量说明",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-formula"
+  ],
+  "warned_by": [
+   "P2-variables"
+  ]
+ },
+ {
+  "mutation": "变量符号不在公式里",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P2-variables"
+  ],
+  "warned_by": [
+   "P2-variables"
+  ]
+ },
+ {
+  "mutation": "先修互相指向（2 环）",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C7-prerequisite"
+  ],
+  "warned_by": [
+   "P5-forward"
+  ]
+ },
+ {
+  "mutation": "先修 3 环",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C7-prerequisite"
+  ],
+  "warned_by": [
+   "P5-forward"
+  ]
+ },
+ {
+  "mutation": "关系指向不存在的卡片",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C6-relations",
+   "C9-dangling"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "explains 从概念卡发出（主体类型错）",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C0-field-for-type",
+   "C6-explains"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "错误理解歪曲另一条错误理解",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-misconception"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "错误理解没说歪曲了什么",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-misconception"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "原理类别取值非法",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-principle"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "单位无法解析",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P4-unit"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "LaTeX 括号不配对",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "P2-variables",
+   "P3-latex"
+  ],
+  "warned_by": [
+   "P2-variables"
+  ]
+ },
+ {
+  "mutation": "出现未知字段",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C0-unknown-field"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "两张卡同名（重复建卡）",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C12-unique-name"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "“是一种”成环",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C8-taxonomy"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "量值下限大于上限",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-value",
+   "P6-number"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "方法只有一步",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-procedure"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "例题没指向任何知识",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C5-example"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "类型错：公式卡标成事实卡",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C0-field-for-type",
+   "C6-formula-relations"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "细分类型错：物理量标成过程",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C0-field-for-type",
+   "C5-variable"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "结构自洽但类型错（断裂标成物理量并加符号）",
+  "kind": "semantic",
+  "detected": false,
+  "by": [],
+  "warned_by": [
+   "C8-taxonomy-subtype"
+  ]
+ },
+ {
+  "mutation": "事实卡里混入公式字段",
+  "kind": "structural",
+  "detected": true,
+  "by": [
+   "C0-field-for-type"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "事实数值写错（10^6 改成 10^9）",
+  "kind": "semantic",
+  "detected": true,
+  "by": [
+   "P6-number"
+  ],
+  "warned_by": []
+ },
+ {
+  "mutation": "先修方向写反",
+  "kind": "semantic",
+  "detected": false,
+  "by": [],
+  "warned_by": [
+   "P5-forward"
+  ]
+ },
+ {
+  "mutation": "因果方向写反",
+  "kind": "semantic",
+  "detected": false,
+  "by": [],
+  "warned_by": []
+ }
+]

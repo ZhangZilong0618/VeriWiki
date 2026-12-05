@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# VeriWiki runtime artifacts
+runs/
+cache/
+logs/
+outputs/
+*.log
+
+# Secrets — NEVER commit
+.env
+*.env
+!/.env.example
+llm.env
+.secrets/
+
+# Data (copyrighted or large)
+raw/
+data/
+*.pdf
+*.pptx
+
+# Model weights / checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoint-*/
+adapter_model.*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz

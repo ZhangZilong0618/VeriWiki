@@ -1,0 +1,33 @@
+{
+ "triples_asserted": 1360,
+ "triples_after_owlrl": 3764,
+ "inconsistencies": [],
+ "pitfalls": [
+  [
+   "P11-missing-range",
+   "https://edu-llm-wiki.org/ontology/edu-onto-v3#isAbout"
+  ]
+ ],
+ "tbox": {
+  "classes": 18,
+  "object_properties": 34,
+  "datatype_properties": 31
+ },
+ "gold_coverage": {
+  "unused_properties": [
+   "basedOn",
+   "causeName",
+   "effectName",
+   "locator",
+   "numericValue",
+   "observedIn",
+   "partOf",
+   "prerequisiteOf",
+   "propertyOf",
+   "quantityName",
+   "relatedTo",
+   "standardCode"
+  ],
+  "unused_classes": []
+ }
+}
