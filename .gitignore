@@ -49,3 +49,6 @@ adapter_model.*
 *.blg
 *.out
 *.synctex.gz
+
+# Hugging Face upload staging (model weights live on HF)
+hf_upload/
