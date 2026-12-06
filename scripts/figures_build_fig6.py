@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/Users/zzl/ANTI_WORKSPACE/热电项目/VeriWiki_Paper_Assets")
+ROOT = Path(os.environ.get("VERIWIKI_ASSETS_ROOT", Path(__file__).resolve().parents[1]))
 OUT_FINAL = ROOT / "figures_final"
 OUT_MS = ROOT / "manuscript" / "figs"
 
@@ -38,7 +39,7 @@ C_GRID = "#E2E8F0"
 C_TEXT = "#0F172A"
 
 # Panel (a): blind expert scores (mean of 2 raters, n = 40 units per system)
-SYSTEMS = ["SFT\n(Qwen3-8B)", "Fixed-Weight\nGRPO (160)", "Qwen3-8B-\nOntoRL", "DeepSeek\n(1-shot)"]
+SYSTEMS = ["SFT\n(Qwen3-8B)", "Fixed-Weight\nGRPO (160)", "Qwen3-8B-\nOntoRL", "DeepSeek\n(single-pass)"]
 COLORS = [C_SFT, C_FIXED, C_ONTO, C_TEACH]
 
 # Panel (b): ontological type distribution of full held-out stores
@@ -55,7 +56,7 @@ TYPE_COUNTS = {
     "Qwen3-8B-\nOntoRL": {"Principle": 1062, "Fact": 753, "Formula": 222, "Quantity": 170,
                           "ProcessConcept": 158, "Concept": 76, "Procedure": 74, "MaterialConcept": 57,
                           "Misconception": 24, "WorkedExample": 14},
-    "DeepSeek\n(1-shot)": {"Fact": 938, "Principle": 639, "Formula": 308, "Quantity": 200, "Concept": 170,
+    "DeepSeek\n(single-pass)": {"Fact": 938, "Principle": 639, "Formula": 308, "Quantity": 200, "Concept": 170,
                            "ProcessConcept": 139, "Procedure": 66, "Misconception": 54,
                            "MaterialConcept": 37, "WorkedExample": 14},
 }
@@ -102,15 +103,17 @@ def main():
                        color=col, edgecolor="white", linewidth=0.5, label=name.replace("\n", " "),
                        error_kw=dict(elinewidth=0.7, ecolor="#475569"), zorder=3)
         for j, bar in enumerate(bars):
-            ax1.text(bar.get_x() + bar.get_width() / 2, MEANS[i][j] + SDS[i][j] + 0.055,
-                     f"{MEANS[i][j]:.2f}", ha="center", va="bottom", fontsize=5.3,
+            ax1.text(bar.get_x() + bar.get_width() / 2, MEANS[i][j] + SDS[i][j] + 0.08,
+                     f"{MEANS[i][j]:.2f}", ha="center", va="bottom", fontsize=5.2,
                      color="#334155", rotation=90)
 
     ax1.axhline(4.0, color="#B45309", linestyle=":", linewidth=0.9, zorder=2)
-    ax1.text(3.52, 4.03, "“good” threshold (4.0)", ha="right", va="bottom", fontsize=5.9, color="#B45309")
+    ax1.text(3.74, 4.0, "4.0\nref.", ha="right", va="center", fontsize=5.5, color="#B45309",
+             bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.85))
     ax1.set_xticks(x)
     ax1.set_xticklabels(DIMS)
-    ax1.set_ylim(3.0, 5.55)
+    ax1.set_xlim(-0.52, 3.78)
+    ax1.set_ylim(3.0, 5.75)
     ax1.set_ylabel("Blind expert rating (1–5)")
     ax1.set_title("a  Blind domain-expert ratings (2 raters, n = 40 units each)", loc="left", pad=8, color=C_TEXT)
     ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=True, facecolor="white",

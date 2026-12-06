@@ -2,8 +2,8 @@
 sources (card -> textbook page image) and the cards' link graph; optionally side by side
 with the plain "search the raw textbook" answer. Local use only (textbook pages are not public).
 
-    python -m cwc.demo.py --wiki runs/teacher --port 8200
-    (on the laptop)  ssh -N -L 8200:127.0.0.1:8200 fstar   then open http://localhost:8200
+    python -m cwc.demo --wiki runs/teacher --port 8200
+    (on the laptop)  ssh -N -L 8200:127.0.0.1:8200 <gpu-host>   then open http://localhost:8200
 """
 
 from __future__ import annotations

@@ -127,15 +127,15 @@ the per-type "what to write" block in the compilation prompt (`src/cwc/prompt_v2
 
 | Shape | Requirement |
 |---|---|
-| `R1-concept-placed` | a `Concept` must state its `definition` |
-| `R2-principle-conditions` | a `Principle` must state its applicability `conditions` |
-| `R3-formula-variables` | a `Formula` must enumerate every symbol in `latex` |
-| `R4-quantity-value` | a `Quantity` must carry `symbol`, `unit`, and `value` |
-| `R5-procedure-steps` | a `Procedure` must give ordered `steps` |
-| `R6-example-solution` | a `WorkedExample` must carry both `problem` and `solution` |
-| `R7-misconception-fix` | a `Misconception` must pair `wrong_statement` with `correct_understanding` |
-| `R8-material-composition` | a `MaterialConcept` should state composition or structure |
-| `R9-process-stages` | a `ProcessConcept` should enumerate its stages |
+| `R1-concept-placed` | a `Concept` should be placed in the concept taxonomy (`isKindOf`, `partOf`, `contrastsWith`, `propertyOf`, or `measuredBy`) |
+| `R2-quantity-unit` | a `Quantity` should specify its `unit` (`1` if dimensionless) |
+| `R3-principle-scope` | a `Principle` should link via `explains` or `appliesTo` |
+| `R4-formula-meaning` | a `Formula` should link via `formalizes`, `defines`, `derivedFrom`, or `basedOn` |
+| `R5-fact-about` | a `Fact` should state which knowledge unit it is `about` |
+| `R6-procedure-basis` | a `Procedure` should link via `basedOn` to its underlying principle |
+| `R7-example-solution` | a `WorkedExample` should provide ordered solution steps (`hasStep`) and an `answer` |
+| `R8-example-basis` | a `WorkedExample` should link via `basedOn` to the principle or formula it applies |
+| `R9-misconception-fix` | a `Misconception` should specify both `correctedBy` and `whyPlausible` |
 
 ---
 

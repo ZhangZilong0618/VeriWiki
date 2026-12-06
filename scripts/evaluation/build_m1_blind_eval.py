@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -10,7 +11,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-ROOT = Path("/Users/zzl/ANTI_WORKSPACE/热电项目/VeriWiki_Paper_Assets")
+ROOT = Path(os.environ.get("VERIWIKI_ROOT", Path(__file__).resolve().parents[2]))
 SAMPLE_JSON = ROOT / "data" / "m1_blind_eval_sample_160.json"
 OUT_XLSX = ROOT / "M1_Expert_Blind_Evaluation.xlsx"
 OUT_KEY = ROOT / "data" / "M1_BLIND_KEY_DO_NOT_SHARE.json"

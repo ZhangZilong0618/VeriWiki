@@ -147,7 +147,9 @@ python scripts/evaluation/a1a7_from_raw.py           # Table 1: per-capability +
 python scripts/baselines/graph_audit.py \
     --store cards:runs/wiki_v2/v2.2-dyn-final \
     --name cards_ontorl                              # Table 2: provenance audit
-python scripts/evaluation/table8_ci.py               # Table 3: downstream exam QA
+python scripts/evaluation/analyze_m1_blind_eval.py   # Table 3: blind expert study
+python scripts/evaluation/table8_ci.py               # Table 4: downstream exam QA
+python scripts/evaluation/err_breakdown.py           # Table 5: automated error audit
 ```
 
 ---
@@ -158,12 +160,12 @@ python scripts/evaluation/table8_ci.py               # Table 3: downstream exam 
 
 | Method | Overall (cal.) | Overall (uncal.) | A3 Grounding | A7 Coverage |
 |---|:---:|:---:|:---:|:---:|
-| Qwen3-8B + prompt v2 | 0.053 | 0.050 | 0.000 | 0.039 |
-| Qwen3-8B + SFT | 0.777 | 0.724 | 0.655 | 0.749 |
-| Fixed-Weight GRPO (160) | 0.874 | 0.819 | 0.696 | 0.771 |
-| **Qwen3-8B-OntoRL (160)** | **0.904** | **0.850** | **0.819** | **0.848** |
+| Untuned Qwen3-8B | 0.053 | 0.050 | 0.132 | 0.091 |
+| Qwen3-8B + SFT | 0.777 | 0.724 | 0.660 | 0.865 |
+| Fixed-Weight GRPO (160) | 0.874 | 0.819 | 0.696 | 0.924 |
+| **Qwen3-8B-OntoRL (160)** | **0.904** | **0.850** | **0.819** | **0.874** |
 | **Qwen3-8B-OntoRL (final)** | **0.905** | **0.850** | **0.866** | **0.885** |
-| *DeepSeek-V4.1-Flash (1-shot)* | *0.884* | *0.831* | *0.852* | *0.892* |
+| *DeepSeek-V4.1-Flash (single-pass)* | *0.884* | *0.831* | *0.831* | *0.840* |
 
 ### Table 2 — Provenance & inspection cost
 
@@ -176,14 +178,14 @@ python scripts/evaluation/table8_ci.py               # Table 3: downstream exam 
 
 ![Functional verification](results/figures/fig5_functional.png)
 
-### Table 5 — Blind domain-expert evaluation (2 raters, n = 40/system)
+### Table 3 — Blind domain-expert evaluation (2 raters, n = 40/system)
 
 | System | Scientific accuracy | Pedagogical utility | Structure & traceability | Overall quality | Effective types |
 |---|:---:|:---:|:---:|:---:|:---:|
 | VeriWiki: SFT | 4.60 ± 0.73 | 3.91 ± 0.66 | 4.36 ± 0.91 | 3.81 ± 0.66 | 4.91 |
 | VeriWiki: Fixed-Weight GRPO (160) | 4.55 ± 0.81 | 3.70 ± 0.67 | 4.36 ± 0.90 | 3.71 ± 0.69 | **1.84** |
 | **VeriWiki: Qwen3-8B-OntoRL** | **4.64 ± 0.61** | 3.84 ± 0.79 | 4.04 ± 1.00 | 3.73 ± 0.72 | **5.16** |
-| *VeriWiki: DeepSeek (1-shot)* | *4.72 ± 0.44* | *4.15 ± 0.51* | *4.47 ± 0.80* | *4.10 ± 0.52* | *5.87* |
+| *VeriWiki: DeepSeek (single-pass)* | *4.72 ± 0.44* | *4.15 ± 0.51* | *4.47 ± 0.80* | *4.10 ± 0.52* | *5.87* |
 
 Quadratic weighted Cohen's κ = 0.69–0.82 across dimensions; within-one-point agreement 98.8–100%.
 
@@ -209,16 +211,17 @@ VeriWiki/
 │   └── tasks/                  # curriculum tasks (grounding, relations)
 ├── scripts/
 │   ├── training/               # SFT + OntoRL + Fixed-Weight GRPO launchers
-│   ├── evaluation/             # Tables 1/3, capability CIs, error breakdown
+│   ├── evaluation/             # Tables 1/3/4/5, capability CIs, error breakdown
 │   ├── baselines/              # LightRAG / Microsoft GraphRAG + prompt-tuned control
 │   ├── compile/                # batch compilation and materialization
 │   └── data/                   # SFT data construction and split freezing
 ├── results/
 │   ├── table1_construction/    # per-section capability scores (anonymized chapters)
 │   ├── table2_provenance/      # audit summaries + anonymized judge votes
-│   ├── table3_exam_qa.json     # downstream exam accuracy + bootstrap CIs
-│   ├── table4_error_audit.json # 598-unit error-injection benchmark
-│   ├── table5_blind_expert.json
+│   ├── table3_blind_expert.json # blind domain-expert evaluation (2 raters, n=160)
+│   ├── table3_type_diversity.json # full-store unit-type distribution & 2^H
+│   ├── table4_exam_qa.json     # downstream exam accuracy + bootstrap CIs
+│   ├── table5_error_audit.json # 598-unit error-injection benchmark
 │   └── figures/                # all paper figures (PDF + PNG)
 ├── docs/
 │   ├── ARCHITECTURE.md         # VeriWiki + OntoRL in depth

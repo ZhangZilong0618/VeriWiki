@@ -1,6 +1,6 @@
 {
   "summary": {
-    "store": "msgraphrag:runs/checkkg_strengths_20261113/full_msgraphrag_qwen8b",
+    "store": "msgraphrag:runs/veriwiki_strengths/full_msgraphrag_qwen8b",
     "items": 8207,
     "by_kind": {
       "entity": 2938,

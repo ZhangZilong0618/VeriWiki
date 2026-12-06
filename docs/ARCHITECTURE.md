@@ -173,7 +173,7 @@ directions.
 
 Early training prunes verbosity — mean rollout length falls **43%** from 7,314 to
 4,195 tokens — which temporarily depresses A7 to 0.742. The controller responds by
-raising $w_{A_7}$ from 0.073 to 0.266–0.272 as an anti-collapse floor, holding
+raising $w_{A_7}$ from 0.073 to 0.266–0.272 to counter coverage drop, holding
 rollouts compact (~5k tokens) while sustaining high A3 (0.90–0.93) and stable A7.
 
 ### 5.2 Type collapse under fixed weights
@@ -185,7 +185,7 @@ Full-store composition analysis exposes a failure mode invisible to aggregate sc
 | SFT | 46.7% | 22.3% | 4.91 | 0.011 |
 | **Fixed-Weight GRPO (160)** | **87.4%** | **1.2%** | **1.84** | **0.236** |
 | **Qwen3-8B-OntoRL** | 28.9% | **40.7%** | **5.16** | **0.028** |
-| *DeepSeek (1-shot)* | *36.6%* | *24.9%* | *5.87* | *—* |
+| *DeepSeek (single-pass)* | *36.6%* | *24.9%* | *5.87* | *—* |
 
 Fixed-weight training degenerates into shallow fact extraction. Adaptive reweighting
 preserves teacher-like structural diversity. $\chi^2$ test of independence between

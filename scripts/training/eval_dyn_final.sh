@@ -1,5 +1,5 @@
 #!/bin/bash
-# Eval rl_v2.2-dyn/final with the same 4-GPU one-shot compile pipeline as v2.2-dyn-ckpt160 / global2.
+# Eval rl_v2.2-dyn/final with the same 4-GPU single-pass compile pipeline as v2.2-dyn-ckpt160 / global2.
 set -u
 cd "${VERIWIKI_ROOT:-$(pwd)}"
 PY="${PYTHON:-python}"
@@ -19,8 +19,6 @@ for p in 8000 8102 8151 8152 8153 8154; do
 done
 pkill -f "vllm.entrypoints.cli.main serve.*/Qwen3-8B.*port 8000" 2>/dev/null || true
 pkill -f "vllm serve.*/Qwen3-8B.*port 8102" 2>/dev/null || true
-# kill leftover training vLLM tree if still up
-kill 411505 2>/dev/null || true
 sleep 45
 # force free if still holding GPU mem
 for p in 8000 8151 8152 8153 8154; do
@@ -43,11 +41,11 @@ done
 
 U=http://127.0.0.1:8151,http://127.0.0.1:8152,http://127.0.0.1:8153,http://127.0.0.1:8154
 log "eval_v2 start"
-$PY scripts/eval_v2.py --urls $U --model m --tag $NEW > logs/eval_${NEW}.log 2>&1
+$PY scripts/evaluation/eval_v2.py --urls $U --model m --tag $NEW > logs/eval_${NEW}.log 2>&1
 rc1=$?
 log "eval_v2 exited ($rc1)"
 log "eval_v2_metrics start"
-$PY scripts/eval_v2_metrics.py $NEW > logs/eval_cards_${NEW}.log 2>&1
+$PY scripts/evaluation/eval_v2_metrics.py $NEW > logs/eval_cards_${NEW}.log 2>&1
 rc2=$?
 log "eval_v2_metrics exited ($rc2)"
 log "summary: $(python3 -c "import json;d=json.load(open(\"runs/eval_v2/$NEW.json\"));print(json.dumps(d.get(\"summary\",{}),ensure_ascii=False)[:800])" 2>/dev/null)"

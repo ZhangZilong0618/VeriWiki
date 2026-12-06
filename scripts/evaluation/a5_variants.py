@@ -22,8 +22,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "ontology"))
 import a5_inject as A  # noqa: E402

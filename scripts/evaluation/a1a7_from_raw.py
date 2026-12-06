@@ -13,9 +13,10 @@ import argparse, json, statistics, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import data_v2_pilot as D
 import eval_v2
 from cwc import rewards, scorer

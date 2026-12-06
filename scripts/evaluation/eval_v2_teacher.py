@@ -1,4 +1,4 @@
-"""DeepSeek (the teacher) one-shot on the eval_v2 sections (2026-10-26): first try only, no repair, full v2 prompt,
+"""DeepSeek (the teacher) single-pass on the eval_v2 sections (2026-10-26): first try only, no repair, full v2 prompt,
 thinking on, as in the data pipeline. Writes runs/eval_v2/deepseek_v2.raw.json in eval_v2 format; then score with
     PYTHONPATH=src python scripts/eval_v2.py --urls x --tag deepseek_v2
 """
@@ -7,9 +7,10 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import data_v2_build as B  # noqa: E402
 import data_v2_pilot as D  # noqa: E402
 import eval_v2 as EV  # noqa: E402

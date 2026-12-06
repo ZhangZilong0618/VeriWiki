@@ -26,7 +26,7 @@ rm -f runs/_stages/v2.2-dyn.done runs/_stages/v2.2-dyn.failed
 
 # Fresh weights for this run (do not reuse smoke weights)
 if [ -f runs/eval_v2/v2.2-global2.json ]; then
-  $PY scripts/update_weights.py --probe $PROBE --from-eval v2.2-global2 --out $W --step 0 --w-min 0.05 || \
+  $PY scripts/training/update_weights.py --probe $PROBE --from-eval v2.2-global2 --out $W --step 0 --w-min 0.05 || \
     $PY -c "import json,sys;sys.path.insert(0,'src');from cwc import scorer; json.dump(scorer.DEFAULT_W, open('$W','w'), indent=2)"
 else
   $PY -c "import json,sys;sys.path.insert(0,'src');from cwc import scorer; json.dump(scorer.DEFAULT_W, open('$W','w'), indent=2)"

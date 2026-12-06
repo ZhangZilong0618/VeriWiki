@@ -13,7 +13,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from cwc import scorer  # noqa: E402
 
@@ -42,7 +42,8 @@ def means_from_jsonl(path: Path, last_n: int | None) -> dict[str, float]:
 
 
 def means_from_eval(tag: str, probe: set[tuple[str, str]]) -> dict[str, float]:
-    sys.path.insert(0, str(ROOT / "scripts"))
+    for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+        sys.path.insert(0, str(ROOT / _sd))
     from cwc import rewards
     import data_v2_pilot as D  # type: ignore
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare an isolated Microsoft GraphRAG 3.3.0 project for the CheckKG strength audit.
+"""Prepare an isolated Microsoft GraphRAG 3.3.0 project for the VeriWiki provenance audit.
 
 The input is exactly the OCR section JSON used by the existing course experiments. Only the
 output project, section limit, and local proxy URL are parameterized; native GraphRAG indexing
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> None:

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MARGIN, B, SEED = 0.03, 10000, 20261031
 ROWS = [
     ("Closed-book", "closed"),
@@ -23,7 +23,7 @@ ROWS = [
     ("LightRAG (untuned Qwen3-8B-built; KG + chunks)", "lightrag-mix-qwen8b"),
     ("Free-form notes (teacher)", "notes"),
     ("VeriWiki: DeepSeek teacher (repaired)", "wiki-teacher"),
-    ("VeriWiki: DeepSeek teacher (1-shot)", "wiki-deepseek_v2"),
+    ("VeriWiki: DeepSeek teacher (single-pass)", "wiki-deepseek_v2"),
     ("VeriWiki: teacher + relation expansion", "wikig-teacher"),
     ("VeriWiki: teacher, no repair", "wiki-teacher_r0"),
     ("VeriWiki: Qwen3-32B", "wiki-teacher32"),

@@ -26,6 +26,7 @@ llm.env
 raw/
 data/
 *.pdf
+!results/figures/*.pdf
 *.pptx
 
 # Model weights / checkpoints

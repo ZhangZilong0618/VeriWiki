@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import sys
+import os
 from pathlib import Path
 
 import numpy as np
 from openpyxl import load_workbook
 from scipy import stats
 
-ROOT = Path("/Users/zzl/ANTI_WORKSPACE/热电项目/VeriWiki_Paper_Assets")
+ROOT = Path(os.environ.get("VERIWIKI_ROOT", Path(__file__).resolve().parents[2]))
 XLSX = ROOT / "M1_Expert_Blind_Evaluation_已打分.xlsx"
 KEY_JSON = ROOT / "data" / "M1_BLIND_KEY_DO_NOT_SHARE.json"
 OUT_JSON = ROOT / "data" / "M1_blind_eval_results.json"
@@ -20,7 +21,7 @@ SYS_ORDER = [
     "VeriWiki: SFT (Qwen3-8B)",
     "VeriWiki: Fixed-Weight GRPO (160)",
     "VeriWiki: Qwen3-8B-OntoRL (final)",
-    "VeriWiki: DeepSeek (1-shot)",
+    "VeriWiki: DeepSeek (single-pass)",
 ]
 
 

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Live compile service for the EduOnto demo (2026-11-02): compile one textbook section with a local compiler
-(the CKC-RL final adapter on GPU 0) and stream how the cards are
+(the Qwen3-8B-OntoRL final adapter on GPU 0) and stream how the cards are
 built: the prompt context, the raw output token by token, each card as soon as it is complete, then the ontology
 check report (per card) and the section score A1-A7 exactly as in training (scorer.score, default weights).
 
-Prompt and decoding = the one-shot evaluation (scripts/eval_v2.py): slim system prompt, v2 user prompt with the
+Prompt and decoding = the single-pass evaluation (scripts/evaluation/eval_v2.py): slim system prompt, v2 user prompt with the
 teacher's earlier cards of the chapter, Qwen3 non-thinking sampling, 16k new tokens, loop stop. Nothing is cached or
 written to runs/; textbook text is served to the local tunnel only.
 
     CUDA_VISIBLE_DEVICES=0 vllm serve ${CWC_MODEL:-$HOME/models/Qwen3-8B} --served-model-name base --enable-lora \
-        --max-lora-rank 32 --lora-modules ckcrl=runs/grpo/rl_v2.2-dyn/final --port 8160 ...
-    PYTHONPATH=src ${PYTHON:-python} scripts/compile_service.py      # :8162
-    (laptop)  ssh -N -L 8162:127.0.0.1:8162 fstar
+        --max-lora-rank 32 --lora-modules ontorl=runs/grpo/rl_v2.2-dyn/final --port 8160 ...
+    PYTHONPATH=src ${PYTHON:-python} scripts/compile/compile_service.py      # :8162
+    (laptop)  ssh -N -L 8162:127.0.0.1:8162 <gpu-host>
 """
 from __future__ import annotations
 
@@ -29,9 +29,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import data_v2_build as B  # noqa: E402
 import data_v2_pilot as D  # noqa: E402
 from cwc import compile as comp  # noqa: E402
@@ -40,14 +41,14 @@ from cwc import prompt_v2 as P  # noqa: E402
 from cwc import rewards, scorer  # noqa: E402
 
 VLLM = "http://127.0.0.1:8160"
-MODELS = {"ckcrl": "CKC-RL (GRPO, dynamic weights, step 300)"}
+MODELS = {"ontorl": "Qwen3-8B-OntoRL (adaptive GRPO, step 300)"}
 BOOKS = ["mech_shu", "mse_hu", "phys_tian"]
 RELATIONS = ["prerequisites", "kind_of", "part_of", "contrasts_with", "related_to", "explains", "applies_to",
              "formalizes", "defines", "derived_from", "approximates", "based_on", "measured_by", "property_of",
              "indicates", "observed_in", "exemplifies", "about", "distorts", "corrected_by"]
 SLIM = P.build_system(slim=True)
 POOL = ThreadPoolExecutor(4)
-app = FastAPI(title="CKC-RL live compile")
+app = FastAPI(title="VeriWiki OntoRL live compile")
 
 # ---------------------------------------------------------------- sections
 _DEV = {tuple(x) for x in json.loads((ROOT / "runs/data_v2/dev_sections.json").read_text())}
@@ -151,7 +152,7 @@ def report(b: str, sec: dict, text: str, truncated: bool) -> dict:
 class Req(BaseModel):
     book: str
     section: str
-    model: str = "ckcrl"
+    model: str = "ontorl"
     seed: int = 7
 
 

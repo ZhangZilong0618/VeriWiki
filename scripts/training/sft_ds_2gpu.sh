@@ -12,4 +12,4 @@ sleep 60
 while nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F", " '($1==0||$1==1)&&$2>2000{f=1} END{exit !f}'; do sleep 15; done
 rm -rf runs/sft/foldA_ds
 log "foldA_ds restarted on GPUs 0,1 (GA 8)"
-GA=8 bash scripts/run_sft.sh teacher mse_hu,phys_tian foldA_ds 0,1 >> logs/chain6.log 2>&1 && log "foldA_ds finished" || log "foldA_ds FAILED"
+GA=8 bash scripts/training/run_sft.sh teacher mse_hu,phys_tian foldA_ds 0,1 >> logs/chain6.log 2>&1 && log "foldA_ds finished" || log "foldA_ds FAILED"

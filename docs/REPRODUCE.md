@@ -33,7 +33,7 @@ python scripts/data/freeze.py            # freezes data/splits/
 ## 2. Teacher data construction
 
 ```bash
-# 1-shot teacher compilation (DeepSeek-V4.1-Flash) over the training books
+# single-pass teacher compilation (DeepSeek-V4.1-Flash) over the training books
 bash scripts/compile/compile_e6.sh
 
 # materialize the compiled units into the wiki layout
@@ -123,7 +123,26 @@ Released output: `results/table2_provenance/*.json`
 
 ---
 
-## 7. Table 3 — Downstream course-exam retrieval
+## 7. Table 3 — Blind domain-expert evaluation
+
+```bash
+# sample 160 stratified, de-identified units (40 per system, seed 20261205)
+# → generates the rating workbook
+python scripts/evaluation/build_m1_blind_eval.py
+
+# after two raters fill the workbook
+python scripts/evaluation/analyze_m1_blind_eval.py path/to/rated_workbook.xlsx
+```
+
+Released output: `results/table3_blind_expert.json`, `results/table3_type_diversity.json`
+
+Statistics: quadratic weighted Cohen's $\kappa$ for inter-rater reliability;
+two-sided Mann–Whitney $U$ with Holm step-down correction across all 24 pairwise
+tests; 10,000-resample bootstrap 95% CIs for mean differences.
+
+---
+
+## 8. Table 4 — Downstream course-exam retrieval
 
 ```bash
 # build retrieval contexts under an equal 5,000-character budget
@@ -135,14 +154,14 @@ python -m cwc.regrade runs/exam/*.json
 python scripts/evaluation/table8_ci.py
 ```
 
-Released output: `results/table3_exam_qa.json`
+Released output: `results/table4_exam_qa.json`
 
 Non-inferiority margin: $-3.0$ pp on the lower bound of the paired 95% bootstrap CI
 (10,000 resamples, seed `20261031`).
 
 ---
 
-## 8. Table 4 — Automated error auditing
+## 9. Table 5 — Automated error auditing
 
 ```bash
 # build the 598-unit frozen benchmark (149 injected + 150 untouched, ×2 formats)
@@ -153,30 +172,11 @@ python scripts/evaluation/a5_variants.py
 python scripts/evaluation/err_breakdown.py
 ```
 
-Released output: `results/table4_error_audit.json`
+Released output: `results/table5_error_audit.json`
 
 Benchmark composition: 299 VeriWiki units (149 mutated across 5 classes — 29 number,
 30 direction, 30 unit, 30 citation, 30 distortion — plus 150 untouched) and 299
 parallel free-form note units (149 mutated plus 150 untouched).
-
----
-
-## 9. Table 5 — Blind domain-expert evaluation
-
-```bash
-# sample 160 stratified, de-identified units (40 per system, seed 20261205)
-# → generates the rating workbook
-python scripts/build_m1_blind_eval.py
-
-# after two raters fill the workbook
-python scripts/analyze_m1_blind_eval.py path/to/rated_workbook.xlsx
-```
-
-Released output: `results/table5_blind_expert.json`, `results/table5_type_diversity.json`
-
-Statistics: quadratic weighted Cohen's $\kappa$ for inter-rater reliability;
-two-sided Mann–Whitney $U$ with Holm step-down correction across all 24 pairwise
-tests; 10,000-resample bootstrap 95% CIs for mean differences.
 
 ---
 

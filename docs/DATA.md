@@ -8,9 +8,9 @@ answer keys, and source excerpts are not redistributed**.
 
 | Book ID | Role | Sections | Description |
 |---|---|---:|---|
-| `mse_hu` | training | 142 | Materials science fundamentals |
-| `phys_tian` | training | 139 | College physics — mechanics and thermodynamics |
-| `mech_shu` | **held-out test** | 78 | Mechanical properties of materials |
+| `mse_hu` | training | 142 | Fundamentals of materials science |
+| `phys_tian` | training | 139 | Physical properties of materials |
+| `mech_shu` | **held-out test** | 78 | Mechanical properties of engineering materials |
 
 Full bibliographic details are provided below so the corpus can be reconstructed from
 lawful institutional copies.
@@ -18,9 +18,9 @@ lawful institutional copies.
 ### Bibliographic details
 
 ```
-[1] 胡赓祥, 蔡珣, 戎咏华. 材料科学基础 (第三版). 上海交通大学出版社.
-[2] 田玉星. 大学物理学 — 力学与热学. 高等教育出版社.
-[3] 束德林. 工程材料力学性能 (第4版). 机械工业出版社.
+[1] 胡赓祥, 蔡珣, 戎咏华. 材料科学基础 (第3版). 上海交通大学出版社.
+[2] 田莳. 材料物理性能. 北京航空航天大学出版社.
+[3] 束德林. 工程材料力学性能 (第3版). 机械工业出版社.
 ```
 
 > **Note for reviewers.** If you need corpus access for replication, please contact the
@@ -68,7 +68,7 @@ By generation round: 734 (round 0), 951 (round 1), 315 (round 2).
 | Aggregate result tables | `results/*.json` | ✅ released |
 | Paper figures | `results/figures/` | ✅ released |
 | Judge and audit prompts | `docs/PROMPTS.md` | ✅ released |
-| Blind-evaluation rubric and analysis | `scripts/` + `results/table5_blind_expert.json` | ✅ released |
+| Blind-evaluation rubric and analysis | `scripts/evaluation/` + `results/table3_blind_expert.json` | ✅ released |
 | LoRA adapter | Hugging Face | ✅ released |
 | Raw textbook text / OCR | — | ❌ copyright |
 | Examination questions and answer keys | — | ❌ copyright |
@@ -91,12 +91,12 @@ processed as follows:
 ## 6. External model calls
 
 All teacher and judge calls were routed through an institutional OpenAI-compatible
-gateway (TokenHub) with deterministic request-hash disk caching, during
+gateway with deterministic request-hash disk caching, during
 October–December 2026. Pinned identifiers:
 
 | Role | Model ID |
 |---|---|
-| Teacher (data construction, 1-shot baseline) | `deepseek-v4.1-flash-1017` |
+| Teacher (data construction, single-pass baseline) | `deepseek-v4.1-flash-1017` |
 | External judge 1 | `glm-5.3` |
 | External judge 2 | `kimi-k3` |
 | Local builder / reader / grader | `Qwen/Qwen3-8B`, `Qwen/Qwen3-14B` |

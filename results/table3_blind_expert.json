@@ -91,7 +91,7 @@
       "content_len_median": 67,
       "content_len_mean": 96.5
     },
-    "VeriWiki: DeepSeek (1-shot)": {
+    "VeriWiki: DeepSeek (single-pass)": {
       "n": 40,
       "mean": [
         4.725,
@@ -206,7 +206,7 @@
     },
     {
       "a": "VeriWiki: SFT (Qwen3-8B)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Scientific Accuracy",
       "diff": -0.125,
       "ci": [
@@ -217,7 +217,7 @@
     },
     {
       "a": "VeriWiki: SFT (Qwen3-8B)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Pedagogical Utility",
       "diff": -0.238,
       "ci": [
@@ -228,7 +228,7 @@
     },
     {
       "a": "VeriWiki: SFT (Qwen3-8B)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Structure & Traceability",
       "diff": -0.112,
       "ci": [
@@ -239,7 +239,7 @@
     },
     {
       "a": "VeriWiki: SFT (Qwen3-8B)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Overall Quality",
       "diff": -0.287,
       "ci": [
@@ -294,7 +294,7 @@
     },
     {
       "a": "VeriWiki: Fixed-Weight GRPO (160)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Scientific Accuracy",
       "diff": -0.175,
       "ci": [
@@ -305,7 +305,7 @@
     },
     {
       "a": "VeriWiki: Fixed-Weight GRPO (160)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Pedagogical Utility",
       "diff": -0.45,
       "ci": [
@@ -316,7 +316,7 @@
     },
     {
       "a": "VeriWiki: Fixed-Weight GRPO (160)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Structure & Traceability",
       "diff": -0.112,
       "ci": [
@@ -327,7 +327,7 @@
     },
     {
       "a": "VeriWiki: Fixed-Weight GRPO (160)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Overall Quality",
       "diff": -0.387,
       "ci": [
@@ -338,7 +338,7 @@
     },
     {
       "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Scientific Accuracy",
       "diff": -0.087,
       "ci": [
@@ -349,7 +349,7 @@
     },
     {
       "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Pedagogical Utility",
       "diff": -0.313,
       "ci": [
@@ -360,7 +360,7 @@
     },
     {
       "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Structure & Traceability",
       "diff": -0.438,
       "ci": [
@@ -371,7 +371,7 @@
     },
     {
       "a": "VeriWiki: Qwen3-8B-OntoRL (final)",
-      "b": "VeriWiki: DeepSeek (1-shot)",
+      "b": "VeriWiki: DeepSeek (single-pass)",
       "dim": "Overall Quality",
       "diff": -0.375,
       "ci": [
@@ -433,7 +433,7 @@
       "ProcessConcept": 2,
       "Quantity": 3
     },
-    "VeriWiki: DeepSeek (1-shot)": {
+    "VeriWiki: DeepSeek (single-pass)": {
       "Concept": 3,
       "Fact": 15,
       "Formula": 5,

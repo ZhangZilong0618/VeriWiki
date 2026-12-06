@@ -1,4 +1,4 @@
-"""Card-level evaluation of one-shot outputs (2026-10-26), replacing the all-or-nothing "fully valid section" share.
+"""Card-level evaluation of single-pass outputs (2026-10-26), replacing the all-or-nothing "fully valid section" share.
 
 Why: a section counted as "fully valid" only if every card passed, and the denominator was the cards the PARSER found.
 An output whose separators are wrong collapses into one unreadable card and then shows "1 violation"; an output that
@@ -27,9 +27,10 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import data_v2_pilot as D  # noqa: E402
 import eval_v2 as EV  # noqa: E402
 from cwc import compile as comp  # noqa: E402

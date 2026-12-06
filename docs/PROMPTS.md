@@ -102,7 +102,7 @@ so the paper additionally reports a unified all-150 `kimi-k3` sensitivity check.
 
 ---
 
-## 3. Error-auditing prompts (Table 4)
+## 3. Error-auditing prompts (Table 5)
 
 ### 3.1 Original binary prompt (`kimi-k3`)
 

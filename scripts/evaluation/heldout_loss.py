@@ -14,7 +14,7 @@ from pathlib import Path
 import requests
 from transformers import AutoTokenizer
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "ontology"))
 from cwc import sft_data  # noqa: E402

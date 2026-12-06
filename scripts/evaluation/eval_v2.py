@@ -1,4 +1,4 @@
-"""One-shot evaluation of the v2 compiler (2026-10-26): no repair, no post-processing.
+"""Single-pass evaluation of the v2 compiler (2026-10-26): no repair, no post-processing.
   dev   : the 10% of the training books' sections held out from the v2 data (2 samples each)
   test  : the held-out book mech_shu (all sections, 1 sample each)
 Prompt = what the model was trained on (slim system, v2 user prompt; earlier cards of the chapter from the teacher wiki).
@@ -20,9 +20,10 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import data_v2_build as B  # noqa: E402
 import data_v2_pilot as D  # noqa: E402
 from cwc import compile as comp  # noqa: E402

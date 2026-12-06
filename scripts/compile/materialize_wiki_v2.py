@@ -1,4 +1,4 @@
-"""Materialize eval_v2 one-shot mech_shu cards into wiki dirs for the exam reader."""
+"""Materialize eval_v2 single-pass mech_shu units into wiki dirs for the exam reader."""
 from __future__ import annotations
 import json, re, shutil, hashlib, sys
 from pathlib import Path

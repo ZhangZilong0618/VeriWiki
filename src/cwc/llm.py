@@ -1,4 +1,4 @@
-"""OpenAI-compatible client for the teacher / judge APIs (TokenHub gateway).
+"""OpenAI-compatible client for the teacher / judge APIs (OpenAI-compatible gateway).
 
 * Config comes from $CWC_SECRETS (default ~/.veriwiki/llm.env) containing
   LLM_API_KEY, LLM_BASE_URL, LLM_MODEL, JUDGE_MODEL, ... See .env.example.

@@ -25,7 +25,7 @@ from graphrag.query.indexer_adapters import (read_indexer_entities, read_indexer
                                              read_indexer_text_units)
 from graphrag.utils.api import get_embedding_store, load_search_prompt
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BOOK_OF = {"mech": "mech_shu", "phys": "phys_tian", "mse": "mse_hu"}
 BUDGET = 5000
 COMMUNITY_LEVEL = 2  # graphrag CLI default

@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: scripts/run_sft.sh <teacher_tag> <train_books_csv> <name> <gpus>
+# usage: scripts/training/run_sft.sh <teacher_tag> <train_books_csv> <name> <gpus>
 set -e
 cd "${VERIWIKI_ROOT:-$(pwd)}"
 export PATH=${FT_BIN:-$HOME/.venvs/ft/bin}:$PATH   # torchrun lives in the ft env

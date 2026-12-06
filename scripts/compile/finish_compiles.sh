@@ -4,7 +4,6 @@
 cd "${VERIWIKI_ROOT:-$(pwd)}"
 PY="${PYTHON:-python}"; ST=runs/_stages
 log(){ echo "$(date '+%F %T') [finish] $*" | tee -a logs/orchestrate.log; }
-for p in $(pgrep -f "bash scripts/teacher32_par.sh"); do kill $p; done   # its 'wait' would mark done too early
 $PY src/cwc/compile.py mech_shu --workers 16 --model local:qwen3-32b --repair 1 --tag teacher32 >> logs/teacher32_mech_shu.log 2>&1
 while pgrep -f "compile.py .* --tag teacher32" >/dev/null; do sleep 60; done
 for b in mech_shu mse_hu phys_tian; do $PY src/cwc/compile.py $b --workers 16 --model local:qwen3-32b --repair 1 --tag teacher32 >> logs/teacher32_$b.log 2>&1; done

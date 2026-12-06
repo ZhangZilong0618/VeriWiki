@@ -1,4 +1,4 @@
-"""One-shot compile for full books (phys_tian / mse_hu), same prompt/decoding as eval_v2.py.
+"""Single-pass compile for full books (phys_tian / mse_hu), same prompt/decoding as eval_v2.py.
 Usage:
   PYTHONPATH=src python scripts/eval_v2_books.py --urls http://127.0.0.1:8151,... --model m --tag v2.2-dyn-final --books phys_tian,mse_hu
 Writes runs/eval_v2/<tag>.physmse.json (+ .raw.json).
@@ -13,9 +13,10 @@ import threading
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import data_v2_build as B  # noqa: E402
 import data_v2_pilot as D  # noqa: E402
 from cwc import compile as comp  # noqa: E402

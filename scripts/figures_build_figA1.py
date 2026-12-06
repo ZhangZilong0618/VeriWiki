@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/Users/zzl/ANTI_WORKSPACE/热电项目/VeriWiki_Paper_Assets")
+ROOT = Path(os.environ.get("VERIWIKI_ASSETS_ROOT", Path(__file__).resolve().parents[1]))
 DATA_DIR = ROOT / "data"
 OUT_FINAL = ROOT / "figures_final"
 OUT_MS = ROOT / "manuscript" / "figs"
@@ -158,7 +159,7 @@ def main():
                  fontsize=6.4, color="#334155", fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#CBD5E1", lw=0.6),
                  arrowprops=dict(arrowstyle="->", color="#475569", lw=0.85))
-    ax2_r.annotate("$w_{A_7}$ rises 0.07 → 0.27\nas anti-collapse floor", xy=(250, 0.252), xytext=(110, 0.272),
+    ax2_r.annotate("$w_{A_7}$ rises 0.07 → 0.27\nto counter coverage drop", xy=(250, 0.252), xytext=(110, 0.272),
                    fontsize=6.4, color="#92400E", fontweight="bold",
                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#FDE68A", lw=0.6),
                    arrowprops=dict(arrowstyle="->", color=C_A7, lw=0.85))

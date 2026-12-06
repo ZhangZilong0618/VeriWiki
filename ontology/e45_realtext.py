@@ -7,7 +7,7 @@ E5  The teacher segments each chunk into atomic knowledge statements; three
     model families type every statement independently from the type definitions
     alone; we report pairwise Cohen's kappa and the confusion pairs.
 
-    ~/zhangzl/envs/rl/bin/python ontology/e45_realtext.py
+    python ontology/e45_realtext.py
 """
 
 import json

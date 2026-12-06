@@ -6,8 +6,9 @@ import json, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+for _sd in ("scripts", "scripts/data", "scripts/evaluation", "scripts/compile", "scripts/baselines"):
+    sys.path.insert(0, str(ROOT / _sd))
 import a1a7_from_raw as A
 OUT = ROOT / "runs/eval_v2/a1a7_extra"; OUT.mkdir(parents=True, exist_ok=True)
 
