@@ -5,12 +5,54 @@ authors:
   - family-names: Zhang
     given-names: Zilong
     orcid: "https://orcid.org/0009-0008-2143-5990"
-  - family-names: Yang
-    given-names: Jiong
-    orcid: "https://orcid.org/0000-0002-5862-5981"
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University"
+  - family-names: Lang
+    given-names: Zhiyuan
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University"
+  - family-names: Bi
+    given-names: Xinru
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University"
+  - family-names: Pei
+    given-names: Tiantian
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Lv
+    given-names: Meng
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Su
+    given-names: Chunhao
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Liu
+    given-names: Jiayuan
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Zhang
+    given-names: Yuyue
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Li
+    given-names: Xuan
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Shi
+    given-names: Junhao
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Yu
+    given-names: Kehang
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Gong
+    given-names: Shufei
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Qin
+    given-names: Bowen
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University; Qianweichang College, Shanghai University"
+  - family-names: Xi
+    given-names: Jinyang
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University"
   - family-names: Xi
     given-names: Lili
     orcid: "https://orcid.org/0000-0003-3173-5547"
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University"
+  - family-names: Yang
+    given-names: Jiong
+    orcid: "https://orcid.org/0000-0002-5862-5981"
+    affiliation: "Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University"
 license: MIT
 repository-code: "https://github.com/ZhangZilong0618/VeriWiki"
 url: "https://github.com/ZhangZilong0618/VeriWiki"

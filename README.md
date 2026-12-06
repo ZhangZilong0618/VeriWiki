@@ -263,7 +263,10 @@ LoRA $r=32$, $\alpha=64$, all linear target modules. Trained with group size $G=
 @article{zhang2026veriwiki,
   title   = {VeriWiki: Constructing Verifiable Ontology-Guided Knowledge Stores
              via Adaptive Multi-Capability Reinforcement Learning},
-  author  = {Zhang, Zilong and Yang, Jiong and Xi, Lili},
+  author  = {Zhang, Zilong and Lang, Zhiyuan and Bi, Xinru and Pei, Tiantian and
+             Lv, Meng and Su, Chunhao and Liu, Jiayuan and Zhang, Yuyue and
+             Li, Xuan and Shi, Junhao and Yu, Kehang and Gong, Shufei and
+             Qin, Bowen and Xi, Jinyang and Xi, Lili and Yang, Jiong},
   journal = {Information Sciences},
   year    = {2026},
   note    = {Submitted}
@@ -276,8 +279,11 @@ LoRA $r=32$, $\alpha=64$, all linear target modules. Trained with group size $G=
 
 This work was supported by the National Key Research and Development Program of China (No. 2024YFF0505900) and the National Natural Science Foundation of China (Grant No. 12504283).
 
-**Authors** — Zilong Zhang, Jiong Yang, Lili Xi
-Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University
+**Authors** — Zilong Zhang<sup>a</sup>, Zhiyuan Lang<sup>a</sup>, Xinru Bi<sup>a</sup>, Tiantian Pei<sup>a,b</sup>, Meng Lv<sup>a,b</sup>, Chunhao Su<sup>a,b</sup>, Jiayuan Liu<sup>a,b</sup>, Yuyue Zhang<sup>a,b</sup>, Xuan Li<sup>a,b</sup>, Junhao Shi<sup>a,b</sup>, Kehang Yu<sup>a,b</sup>, Shufei Gong<sup>a,b</sup>, Bowen Qin<sup>a,b</sup>, Jinyang Xi<sup>a</sup>, Lili Xi<sup>a,*</sup>, and Jiong Yang<sup>a,*</sup>
+
+- <sup>a</sup> Materials Genome Institute, State Key Laboratory of Advanced Refractories, Shanghai University, Shanghai 200444, China
+- <sup>b</sup> Qianweichang College, Shanghai University, Shanghai 200444, China
+- <sup>*</sup> Corresponding authors: Lili Xi (`lilyxi@t.shu.edu.cn`), Jiong Yang (`jiongy@t.shu.edu.cn`)
 
 ---
 
